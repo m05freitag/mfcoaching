@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produkt-Ranking – Marvin Freitag Coaching</title>
+  <meta name="description" content="Mein ehrliches Geschmacks-Ranking: Proteinpulver im Reispudding, als Shake und im Porridge sowie EAA – selbst getestet, mit Rezepten, Video-Reviews und Rabattcode FREITAG bei GIGAS Nutrition." />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/favicon.png" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#0d0d0d; --bg2:#111111; --bg3:#161616; --orange:#E8650A; --orange-dim:#b84e07;
+      --white:#f0ede8; --grey:#888880; --border:rgba(232,101,10,.18);
+      --bebas:'Bebas Neue',sans-serif; --dm:'DM Sans',sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: var(--dm); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 5vw; height: 64px; background: rgba(13,13,13,.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: var(--bebas); font-size: 1.45rem; letter-spacing: .08em; }
+    .nav-logo span { color: var(--orange); }
+    .back-link { font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); transition: color .2s; }
+    .back-link:hover { color: var(--orange); }
+
+    /* KOPF */
+    header { padding: 4.5rem 5vw 2.5rem; position: relative; overflow: hidden; }
+    header::after { content: ''; position: absolute; right: -60px; top: 10%; width: 2px; height: 80%; background: linear-gradient(to bottom, transparent, var(--orange), transparent); transform: rotate(15deg); opacity: .25; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .label { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); margin-bottom: .8rem; }
+    h1 { font-family: var(--bebas); font-size: clamp(2.8rem, 7vw, 5rem); line-height: .95; letter-spacing: .02em; margin-bottom: 1.2rem; }
+    h1 span { color: var(--orange); }
+    .intro { color: var(--grey); max-width: 640px; font-size: .95rem; }
+    .ad-note { margin-top: 1.5rem; display: inline-block; font-size: .75rem; color: var(--grey); border: 1px solid rgba(240,237,232,.12); border-radius: 2px; padding: .45rem .8rem; }
+    .ad-note strong { color: var(--white); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .68rem; margin-right: .4rem; }
+
+    /* KRITERIEN */
+    .criteria-head { margin-top: 2.5rem; font-family: var(--bebas); font-size: 1.3rem; letter-spacing: .04em; }
+    .criteria-head span { color: var(--orange); }
+    .criteria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: .8rem; }
+    .criterion { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1rem 1.1rem; }
+    .criterion-title { font-family: var(--bebas); font-size: 1.15rem; letter-spacing: .05em; }
+    .criterion-desc { font-size: .78rem; color: var(--grey); line-height: 1.5; }
+
+    /* TABS */
+    main { padding: 1rem 5vw 5rem; }
+    .tabs { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .tab { background: var(--bg3); color: var(--grey); border: 1px solid var(--border); border-radius: 2px; font-family: var(--dm); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: .6rem 1.1rem; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+    .tab:hover { color: var(--orange); border-color: var(--orange); }
+    .tab.active { background: var(--orange); color: #0d0d0d; border-color: var(--orange); }
+    .tab-count { opacity: .6; margin-left: .3rem; }
+    .subtabs { display: flex; gap: 1.6rem; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+    .subtab { background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--grey); font-family: var(--dm); font-size: .85rem; font-weight: 500; padding: .5rem 0 .7rem; cursor: pointer; transition: color .2s, border-color .2s; }
+    .subtab:hover { color: var(--white); }
+    .subtab.active { color: var(--orange); border-bottom-color: var(--orange); }
+    .cat-intro { color: var(--grey); font-size: .9rem; margin-bottom: 1.5rem; max-width: 640px; }
+    .verw-text { margin: -.8rem 0 1.5rem; padding-left: .9rem; border-left: 2px solid var(--orange); color: var(--white); font-size: .95rem; font-weight: 500; max-width: 640px; }
+
+    /* PRODUKTKARTEN */
+    .list { display: flex; flex-direction: column; gap: 1rem; }
+    .product { display: grid; grid-template-columns: 70px 1fr 210px; gap: 1.8rem; align-items: center; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.6rem 1.8rem; position: relative; overflow: hidden; transition: border-color .25s, transform .2s; }
+    .product:hover { border-color: var(--orange); transform: translateY(-2px); }
+    .product.top { border-color: var(--orange); }
+    .product.top::before { content: 'TESTSIEGER'; position: absolute; top: 0; right: 0; font-size: .6rem; font-weight: 700; letter-spacing: .18em; background: var(--orange); color: #0d0d0d; padding: .3rem .7rem; border-bottom-left-radius: 3px; }
+    .rank { font-family: var(--bebas); font-size: 3.6rem; line-height: 1; color: rgba(232,101,10,.35); text-align: center; }
+    .product.top .rank { color: var(--orange); }
+    .product.noside { grid-template-columns: 70px 1fr; }
+    .pmain { display: flex; align-items: center; gap: 1.4rem; min-width: 0; }
+    .thumbs { display: flex; flex-shrink: 0; }
+    .thumbs img, .thumb-ph { width: 96px; height: 96px; object-fit: contain; border-radius: 4px; background: radial-gradient(circle, rgba(240,237,232,.06) 0%, transparent 70%); }
+    .thumbs.multi img { width: 80px; height: 80px; }
+    .thumbs.multi img + img { margin-left: -28px; }
+    .thumb-ph { display: flex; align-items: center; justify-content: center; text-align: center; border: 1px dashed var(--border); font-size: .6rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); padding: .4rem; }
+    .info { margin-top: 1.2rem; font-size: .85rem; color: var(--grey); background: var(--bg3); border: 1px solid rgba(240,237,232,.08); border-radius: 4px; padding: .8rem 1rem; }
+    .info b { color: var(--white); font-weight: 500; }
+    .brand { font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); }
+    .name { font-family: var(--bebas); font-size: 1.6rem; letter-spacing: .03em; line-height: 1.05; margin: .15rem 0 .5rem; }
+    .name .prod { color: var(--grey); }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+    .tag { font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); border: 1px solid rgba(240,237,232,.15); border-radius: 2px; padding: .15rem .5rem; }
+    .verdict { font-size: .92rem; color: var(--grey); line-height: 1.6; }
+    .hint { display: inline-block; margin-top: .7rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; color: var(--orange); background: rgba(232,101,10,.1); border: 1px solid var(--border); border-radius: 2px; padding: .3rem .7rem; }
+    .side { display: flex; flex-direction: column; gap: .6rem; align-items: stretch; }
+    .side-multi { display: flex; flex-direction: column; gap: .4rem; font-size: .78rem; color: var(--grey); }
+    .side-multi a { color: var(--orange); font-weight: 700; }
+    .link-2kg { display: block; text-align: center; font-size: .74rem; font-weight: 500; color: var(--grey); transition: color .2s; }
+    .link-2kg:hover { color: var(--orange); }
+    .sorte .tag-2kg { color: var(--white); border-color: rgba(240,237,232,.25); }
+    .btn { display: block; text-align: center; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: .65rem 1rem; border-radius: 2px; transition: background .2s, color .2s, border-color .2s, transform .15s; }
+    .btn-shop { background: var(--orange); color: #0d0d0d; border: 1px solid var(--orange); }
+    .btn-shop:hover { background: var(--orange-dim); border-color: var(--orange-dim); transform: translateY(-1px); }
+    .btn-video { border: 1px solid rgba(240,237,232,.2); color: var(--white); }
+    .btn-video:hover { border-color: var(--orange); color: var(--orange); }
+    .empty { background: var(--bg3); border: 1px dashed var(--border); border-radius: 4px; padding: 2.5rem; text-align: center; color: var(--grey); font-size: .9rem; }
+
+    /* ALLE GETESTETEN SORTEN */
+    .overview { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+    .overview h3 { font-family: var(--bebas); font-size: 1.8rem; letter-spacing: .03em; line-height: 1; margin-bottom: .4rem; }
+    .overview h3 span { color: var(--orange); }
+    .overview p { color: var(--grey); font-size: .88rem; margin-bottom: 1.2rem; }
+    .sorten { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .sorte { background: var(--bg3); border: 1px solid var(--border); border-radius: 2px; padding: .45rem .8rem; font-size: .82rem; color: var(--white); display: inline-flex; align-items: center; gap: .5rem; }
+    .sorte img { width: 30px; height: 30px; object-fit: contain; margin: -.2rem 0 -.2rem -.3rem; }
+    .sorte .tag { padding: .05rem .4rem; font-size: .58rem; color: var(--orange); border-color: var(--border); }
+    .overview-sub { margin-top: 2rem; font-size: 1.4rem !important; }
+    .overview-sub.first { margin-top: 0; }
+    .overview .gruppe { margin: 1.3rem 0 .6rem; font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--white); }
+    .overview .gruppe span { color: var(--grey); }
+    .sorten-offen .sorte { background: transparent; border-style: dashed; color: var(--grey); }
+    .sorten-offen .sorte img { opacity: .55; }
+    .tipp + .tipp { margin-top: 1rem; }
+    .tipp { margin-top: 2rem; background: var(--bg3); border: 1px solid var(--border); border-left: 3px solid var(--orange); border-radius: 4px; padding: 1.3rem 1.5rem; }
+    .tipp .label { margin-bottom: .5rem; color: var(--orange); font-size: .7rem; }
+    .overview .tipp p:last-child { color: var(--grey); font-size: .9rem; line-height: 1.7; margin: 0; }
+
+    /* REZEPT */
+    .recipe-soon { margin-top: 1rem; font-size: .85rem; color: var(--grey); font-style: italic; }
+    .recipe { margin-top: 2.5rem; display: grid; grid-template-columns: 340px 1fr; background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .recipe-img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
+    .recipe-img-ph { min-height: 320px; display: flex; align-items: center; justify-content: center; background: var(--bg3); color: rgba(240,237,232,.25); font-family: var(--bebas); font-size: 1.3rem; letter-spacing: .1em; text-align: center; padding: 1rem; }
+    .recipe-body { padding: 2rem 2.2rem; }
+    .recipe-title { font-family: var(--bebas); font-size: 2rem; letter-spacing: .03em; line-height: 1; margin-bottom: .8rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.3rem; }
+    .chip { font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--orange); background: rgba(232,101,10,.1); border: 1px solid var(--border); border-radius: 2px; padding: .25rem .6rem; }
+    .recipe-cols { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.8rem; }
+    .recipe h4 { font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--white); margin-bottom: .6rem; }
+    .recipe ul { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+    .recipe ul li { font-size: .85rem; color: var(--grey); display: flex; gap: .5rem; }
+    .recipe ul li::before { content: '→'; color: var(--orange); flex-shrink: 0; }
+    .recipe ol { padding-left: 1.2rem; display: flex; flex-direction: column; gap: .4rem; }
+    .recipe ol li { font-size: .85rem; color: var(--grey); padding-left: .2rem; }
+    .recipe ol li::marker { color: var(--orange); font-weight: 700; }
+    .recipe-tip { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.06); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .85rem; color: var(--grey); }
+    .recipe-tip b { color: var(--white); font-weight: 500; }
+    .recipe-tip .btn { display: inline-block; }
+
+    /* RABATTCODE */
+    .code-box { margin-top: 3rem; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.8rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; position: relative; overflow: hidden; }
+    .code-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--orange); }
+    .code-box p { font-size: .95rem; color: var(--grey); line-height: 1.6; }
+    .code { font-family: var(--bebas); font-size: 2.8rem; letter-spacing: .12em; line-height: 1; background: rgba(232,101,10,.1); border: 1.5px dashed var(--orange); border-radius: 4px; padding: .6rem 1.6rem; cursor: pointer; color: var(--white); font-weight: 400; transition: background .2s; }
+    .code:hover { background: rgba(232,101,10,.18); }
+    .code-copied { font-size: .7rem; color: var(--orange); margin-top: .4rem; opacity: 0; transition: opacity .3s; text-align: center; }
+
+    /* CTA */
+    .cta { margin-top: 3rem; text-align: center; padding: 2.5rem 1rem; border-top: 1px solid var(--border); }
+    .cta h2 { font-family: var(--bebas); font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: .02em; line-height: 1; margin-bottom: .6rem; }
+    .cta h2 span { color: var(--orange); }
+    .cta p { color: var(--grey); font-size: .9rem; margin-bottom: 1.4rem; }
+    .cta .btn { display: inline-block; padding: .8rem 1.8rem; }
+
+    /* FOOTER */
+    footer { padding: 2rem 5vw; border-top: 1px solid var(--border); background: #0a0a0a; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: .72rem; color: var(--grey); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: .72rem; color: var(--grey); transition: color .2s; }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .criteria { grid-template-columns: 1fr; }
+      .product { grid-template-columns: 50px 1fr; gap: 1rem 1.2rem; padding: 1.4rem 1.2rem; }
+      .rank { font-size: 2.8rem; }
+      .product.noside { grid-template-columns: 50px 1fr; }
+      .pmain { gap: 1rem; }
+      .thumbs img, .thumb-ph { width: 72px; height: 72px; }
+      .thumbs.multi img { width: 56px; height: 56px; }
+      .thumbs.multi img + img { margin-left: -22px; }
+      .side { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; }
+      .side .btn { flex: 1 1 140px; }
+      .recipe { grid-template-columns: 1fr; }
+      .recipe-img, .recipe-img-ph { min-height: 0; aspect-ratio: 4/3; height: auto; }
+      .recipe-body { padding: 1.6rem 1.3rem; }
+      .recipe-cols { grid-template-columns: 1fr; gap: 1.3rem; }
+    }
+    @media (max-width: 520px) {
+      header { padding-top: 3rem; }
+      .back-link { font-size: .7rem; }
+      .subtabs { gap: 1.1rem; }
+      .code-box { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">MF<span>.</span>Coaching</a>
+    <a href="index.html#partner" class="back-link">← Zurück zur Website</a>
+  </nav>
+
+  <header>
+    <div class="container">
+      <p class="label">GIGAS Nutrition · Selbst getestet</p>
+      <h1>Mein Produkt-<span>Ranking.</span></h1>
+      <p class="ad-note"><strong>Werbung</strong>Zur Transparenz: Auf Produkte von GN Laboratories, GodsRage und Frankys Bakery erhalte ich eine kleine Provision. Diese Seite enthält Partnerlinks zu GIGAS Nutrition und meinen Rabattcode FREITAG.</p>
+
+      <p class="criteria-head">Bewertet wird nur eins: <span>der Geschmack.</span> Die Qualität ist bei jedem Produkt auf Höchstniveau vorausgesetzt.</p>
+      <div class="criteria">
+        <div class="criterion"><div class="criterion-title">🍚 Im Reispudding</div></div>
+        <div class="criterion"><div class="criterion-title">🥤 Als Shake</div></div>
+        <div class="criterion"><div class="criterion-title">🥣 Im Porridge</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="tabs" id="tabs"></div>
+      <div class="subtabs" id="subtabs"></div>
+      <p class="cat-intro" id="cat-intro"></p>
+      <p class="verw-text" id="verw-text"></p>
+      <div class="list" id="list"></div>
+      <p class="info" id="info"></p>
+      <div id="recipe"></div>
+      <div id="overview"></div>
+
+      <div class="code-box">
+        <div>
+          <p class="label" style="margin-bottom:.4rem;">Exklusiver Rabatt</p>
+          <p>Spare bei GIGAS Nutrition mit meinem persönlichen Code – einfach im Checkout eingeben.</p>
+        </div>
+        <div>
+          <button class="code" id="code-btn" type="button">FREITAG</button>
+          <p class="code-copied" id="code-copied">✓ Code kopiert!</p>
+        </div>
+      </div>
+
+      <div class="cta">
+        <h2>Supplements sind nur das <span>i-Tüpfelchen.</span></h2>
+        <p>Training und Ernährung machen den Unterschied. Lass uns gemeinsam deinen Plan aufbauen.</p>
+        <a class="btn btn-shop" href="index.html#kontakt">Coaching anfragen →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="footer-copy">© 2026 Marvin Freitag · Kiel · Alle Rechte vorbehalten</p>
+    <div class="footer-links">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="agb.html">AGB</a>
+    </div>
+  </footer>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════════
+    //  HIER INHALTE PFLEGEN
+    // ═══════════════════════════════════════════════════════════════
+
+    // Verwendungen = die Unter-Reiter innerhalb einer Kategorie
+    const VERWENDUNGEN = {
+      reispudding: '🍚 Im Reispudding',
+      shake:       '🥤 Als Shake',
+      porridge:    '🥣 Im Porridge',
+      wasser:      '💧 Mit Wasser',
+    };
+
+    // Kategorien = die Reiter oben (Reihenfolge = Reihenfolge auf der Seite)
+    // standardTyp: Etikett für Sorten ohne eigenen "typ"; uebersicht: Block "Alle getesteten Sorten" anzeigen
+    const KATEGORIEN = [
+      { id: 'proteinpulver', name: 'Proteinpulver', verwendungen: ['reispudding', 'shake', 'porridge'],
+        standardTyp: 'Dairy Whey', uebersicht: true,
+        // "Gut zu wissen"-Box unter der Rangliste (nur in dieser Kategorie)
+        info: 'Beim Dairy Whey sind die Geschmäcker von GodsRage und GN Laboratories fast alle identisch – sie haben nur andere Namen.',
+        // Tipp-Boxen unter der Sortenübersicht
+        tipps: [
+          { titel: 'Tipp: Casein & Vegan',
+            text: 'Das Casein und die veganen Proteinpulver binden beide sehr viel Wasser und Volumen – das Casein bekommt dabei eine festere, quarkähnliche Konsistenz. Dadurch sättigen beide deutlich mehr. Gerade das Casein wird über einen längeren Zeitraum aufgenommen und ist daher ideal vor dem Schlafen. Beide Varianten sind außerdem deutlich günstiger. Wenn du beim Geschmack etwas Abstriche machen kannst (im Vergleich zu anderen Marken sind sie immer noch verhältnismäßig lecker), sind sie definitiv eine Empfehlung – zum Beispiel auch zum Mischen mit Whey.' },
+          { titel: 'Tipp: Isolat',
+            text: 'Das Isolat ist etwas milder im Geschmack als das Dairy Whey, enthält dafür aber mehr Eiweiß und weniger Zucker und Fett – und ist sehr laktosearm.' },
+        ],
+        // 2. Beschreibung je Verwendung (erscheint unter der Kategorie-Beschreibung)
+        texte: {
+          reispudding: 'Hier setze ich voll auf die intensiven besonderen Geschmäcker',
+          shake:       'Hier bin ich ein absoluter Stückchenfreund',
+          porridge:    'Hier liebe ich einfach Schoko und/oder Zimtgeschmäcker',
+        } },
+      { id: 'eaa',        name: 'EAA',        verwendungen: ['wasser'],
+        uebersicht: 'offen' },   // nur "Noch nicht getestet" anzeigen (alle getesteten stehen schon im Ranking)
+    ];
+
+    // Sorten: alle getesteten Sorten je Kategorie.
+    //   typ:     'Casein', 'Vegan', 'Clear Whey' … (ohne Angabe = standardTyp der Kategorie)
+    //   produkt: z. B. 'HydroClear' (optional)
+    //   marke:   ohne Angabe = 'GN Laboratories'
+    //   bild:    Datei im Ordner produkte/  ·  shop: GIGAS-Link  ·  shop2kg: Link zur 2-kg-Dose  ·  video: Instagram/TikTok/YouTube
+    //   limited: true = Etikett "Limited Edition" (oder eigener Text, z. B. 'Summer Edition')
+    //   getestet: false = erscheint unter "Noch nicht getestet"
+    //   (alles optional – leer = wird ausgeblendet)
+    const SORTEN = {
+      proteinpulver: {
+        'amarena': { name: 'Amarena Cherry Joghurt', bild: 'produkte/amarena.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54579966280065' },
+        'apfelkuchen': { name: 'Apfelkuchen', bild: 'produkte/apfelkuchen.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55792343253377' },
+        'banana': { name: 'Banana Cream', bild: 'produkte/banana.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564581098' },
+        'blueberry': { name: 'Blueberry Cheesecake', bild: 'produkte/blueberry.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54579975586177' },
+        'choc-crema': { name: 'Chocolate Crema', bild: 'produkte/choc-crema.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564253418', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=43147599741162' },
+        'choc-crema-casein': { name: 'Chocolate Crema', typ: 'Casein', bild: 'produkte/choc-crema-casein.webp', shop: 'https://gigasnutrition.com/products/100-dairy-casein-900g-gn?variant=43147562418410' },
+        'choco-croissant': { name: 'Choco Croissant', bild: 'produkte/choco-croissant.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55573581365633' },
+        'cinnamon-roll': { name: 'Cinnamon Roll', bild: 'produkte/cinnamon-roll.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=47035176026445' },
+        'cocos-white': { name: 'Cocos White Chocolate', bild: 'produkte/cocos-white.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54153031549313' },
+        'cookies': { name: 'Cookies and Cream', bild: 'produkte/cookies.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564515562', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=43147599905002' },
+        'halb10': { name: 'Halb 10 in Deutschland', bild: 'produkte/halb10.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564843242' },
+        'haselnuss': { name: 'Haselnuss-Nougat', bild: 'produkte/haselnuss.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564941546' },
+        'ice-coffee': { name: 'Ice Coffee', bild: 'produkte/ice-coffee.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564974314' },
+        'lemon': { name: 'Lemon Cheesecake', bild: 'produkte/lemon.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55269546885505' },
+        'milchreis': { name: 'Milchreis Zimt', bild: 'produkte/milchreis.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564384490', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=43856568058090' },
+        'milchreis-vegan': { name: 'Milchreis Zimt', typ: 'Vegan', bild: 'produkte/milchreis-vegan.webp', shop: 'https://gigasnutrition.com/products/no-milk-veganes-proteinpulver-1000g?variant=55573819588993' },
+        'moehrenkuchen': { name: 'Möhrenkuchen', bild: 'produkte/moehrenkuchen.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55792339779969' },
+        'peanuts': { name: 'Peanuts at all cost', bild: 'produkte/peanuts.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55105188299137' },
+        'snickerdoodle': { name: 'Snickerdoodle', bild: 'produkte/snickerdoodle.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564646634' },
+        'stracciatella': { name: 'Stracciatella', bild: 'produkte/stracciatella.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55792342794625' },
+        'strawberry': { name: 'Strawberry Crema', bild: 'produkte/strawberry.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564417258' },
+        'brownie': { name: 'Triple Chocolate Brownie', bild: 'produkte/brownie.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564613866', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=43147600003306' },
+        'schnitte': { name: 'Whey Schnitte', bild: 'produkte/schnitte.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564810474' },
+        'white-choc': { name: 'White Chocolate', bild: 'produkte/white-choc.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564286186', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=53984529514881' },
+        'american-brownie': { name: 'American Chocolate Brownie', limited: true, bild: 'produkte/american-brownie.webp' },
+        'spekulatius':        { name: 'Spekulatius', limited: 'Winter Edition', getestet: false, bild: 'produkte/spekulatius.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518284149121' },
+        'lebkuchen':          { name: 'Lebkuchen', limited: 'Winter Edition', getestet: false, bild: 'produkte/lebkuchen.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518287098241' },
+        'marzipankartoffeln': { name: 'Marzipankartoffeln', limited: 'Winter Edition', getestet: false, bild: 'produkte/marzipankartoffeln.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518288638337' },
+        // Noch nicht getestet
+        'cafe-frappe':   { name: 'Cafe Frappe',   getestet: false, bild: 'produkte/cafe-frappe.webp',   shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564777706' },
+        'cocos-dream':   { name: 'Cocos Dream',   getestet: false, bild: 'produkte/cocos-dream.webp',   shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54579983384961' },
+        'iced-matcha':   { name: 'Iced Matcha',   getestet: false, bild: 'produkte/iced-matcha.webp',   shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55508997734785' },
+        'pistazie':      { name: 'Pistazie',      getestet: false, bild: 'produkte/pistazie.webp',      shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564908778' },
+        'pumpkin-pie':   { name: 'Pumpkin Pie',   getestet: false, limited: 'Halloween Edition', bild: 'produkte/pumpkin-pie.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56420769399169' },
+        'vanilla-crema': { name: 'Vanilla Crema', getestet: false, bild: 'produkte/vanilla-crema.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564318954', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=43147599839466' },
+        'casein-vanilla':   { name: 'Vanilla Crema', typ: 'Casein', getestet: false, bild: 'produkte/casein-vanilla.webp', shop: 'https://gigasnutrition.com/products/100-dairy-casein-900g-gn?variant=43147562451178' },
+        'vegan-blueberry':  { name: 'Blueberry Cheesecake', typ: 'Vegan', getestet: false, bild: 'produkte/vegan-blueberry.webp', shop: 'https://gigasnutrition.com/products/no-milk-veganes-proteinpulver-1000g?variant=55573817033089' },
+        'vegan-choc-crema': { name: 'Chocolate Crema', typ: 'Vegan', getestet: false, bild: 'produkte/vegan-choc-crema.webp', shop: 'https://gigasnutrition.com/products/no-milk-veganes-proteinpulver-1000g?variant=55573680882049' },
+        'vegan-vanilla':    { name: 'Vanilla Crema', typ: 'Vegan', getestet: false, bild: 'produkte/vegan-vanilla.webp', shop: 'https://gigasnutrition.com/products/no-milk-veganes-proteinpulver-1000g?variant=55573807956353' },
+        // Isolat
+        'isolat-choc-crema': { name: 'Chocolate Crema', typ: 'Isolat', bild: 'produkte/isolat-choc-crema.webp', shop: 'https://gigasnutrition.com/products/gn-dairy-whey-isolat-750g?variant=43147562746090' },
+        'isolat-milchreis':  { name: 'Milchreis Zimt', typ: 'Isolat', getestet: false, bild: 'produkte/isolat-milchreis.webp', shop: 'https://gigasnutrition.com/products/gn-dairy-whey-isolat-750g?variant=43887028404458' },
+        'isolat-brownie':    { name: 'Triple Chocolate Brownie', typ: 'Isolat', getestet: false, bild: 'produkte/isolat-brownie.webp', shop: 'https://gigasnutrition.com/products/gn-dairy-whey-isolat-750g?variant=49119634129229' },
+        'isolat-vanilla':    { name: 'Vanilla Crema', typ: 'Isolat', getestet: false, bild: 'produkte/isolat-vanilla.webp', shop: 'https://gigasnutrition.com/products/gn-dairy-whey-isolat-750g?variant=43147562844394' },
+        // Clear Whey
+        'hc-wuermer': { name: 'Saure Würmer', produkt: 'HydroClear', typ: 'Clear Whey', bild: 'produkte/hc-wuermer.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55105177846145' },
+        'hc-birne': { name: 'Birnensaft', produkt: 'HydroClear', typ: 'Clear Whey', bild: 'produkte/hc-birne.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55509045608833' },
+        'hc-froesche': { name: 'Grüne Frösche', produkt: 'HydroClear', typ: 'Clear Whey', bild: 'produkte/hc-froesche.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55105176273281' },
+        'vc-gold-beast': { name: 'Gold Beast', produkt: 'VikingClear', typ: 'Clear Whey', marke: 'GodsRage', bild: 'produkte/vc-gold-beast.webp', shop: 'https://gigasnutrition.com/products/viking-clear-750g?variant=55795897565569' },
+        'vc-kaktuseis':   { name: 'Kaktuseis', produkt: 'VikingClear', typ: 'Clear Whey', marke: 'GodsRage', limited: 'Summer Edition', getestet: false, bild: 'produkte/vc-kaktuseis.webp', shop: 'https://gigasnutrition.com/products/viking-clear-750g?variant=55792630268289' },
+        'vc-powerblue':   { name: 'Powerblue', produkt: 'VikingClear', typ: 'Clear Whey', marke: 'GodsRage', getestet: false, bild: 'produkte/vc-powerblue.webp', shop: 'https://gigasnutrition.com/products/viking-clear-750g?variant=55509337670017' },
+        'vc-white-beast': { name: 'White Beast', produkt: 'VikingClear', typ: 'Clear Whey', marke: 'GodsRage', getestet: false, bild: 'produkte/vc-white-beast.webp', shop: 'https://gigasnutrition.com/products/viking-clear-750g?variant=55509369094529' },
+        'gr-nougat-bits': { name: 'Nougat Bits', produkt: 'Viking Whey', marke: 'GodsRage', getestet: false, bild: 'produkte/gr-nougat-bits.webp', shop: 'https://gigasnutrition.com/products/viking-whey-1000g-gods-rage?variant=55573314437505' },
+        'hc-blueberry-lemonade': { name: 'Blueberry Lemonade', produkt: 'HydroClear', typ: 'Clear Whey', getestet: false, bild: 'produkte/hc-blueberry-lemonade.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55677789176193' },
+        'hc-cherry':             { name: 'Cherry', produkt: 'HydroClear', typ: 'Clear Whey', getestet: false, bild: 'produkte/hc-cherry.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=54580004422017' },
+        'hc-cola-freeze':        { name: 'Cola Freeze', produkt: 'HydroClear', typ: 'Clear Whey', limited: 'Summer Edition', getestet: false, bild: 'produkte/hc-cola-freeze.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55733304394113' },
+        'hc-ice-tea-lemon':      { name: 'Ice Tea Lemon', produkt: 'HydroClear', typ: 'Clear Whey', getestet: false, bild: 'produkte/hc-ice-tea-lemon.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=54580010156417' },
+        'hc-ice-tea-peach':      { name: 'Ice Tea Peach', produkt: 'HydroClear', typ: 'Clear Whey', getestet: false, bild: 'produkte/hc-ice-tea-peach.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=46971757855053' },
+        'hc-mango-maracuja':     { name: 'Mango Maracuja', produkt: 'HydroClear', typ: 'Clear Whey', getestet: false, bild: 'produkte/hc-mango-maracuja.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=46971770929485' },
+        'hc-strawberry-kiwi':    { name: 'Strawberry Kiwi', produkt: 'HydroClear', typ: 'Clear Whey', getestet: false, bild: 'produkte/hc-strawberry-kiwi.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55656978350465' },
+      },
+      eaa: {
+        'eaa-pina-colada': { name: 'Pina Colada', limited: true, bild: 'produkte/eaa-pina-colada.png' },
+        'eaa-blueberry-kokos': { name: 'Blueberry Kokos', bild: 'produkte/eaa-blueberry-kokos.webp', shop: 'https://gigasnutrition.com/products/eaa-xtreme-gn-laboratories?variant=48128339411277' },
+        'eaa-mango': { name: 'Ice Tea Mango', bild: 'produkte/eaa-mango.webp', shop: 'https://gigasnutrition.com/products/eaa-xtreme-gn-laboratories?variant=43147590402282' },
+        'eaa-orange-apple': { name: 'Orange Apple', bild: 'produkte/eaa-orange-apple.webp', shop: 'https://gigasnutrition.com/products/eaa-xtreme-gn-laboratories?variant=43147590369514' },
+        'eaa-cherry': { name: 'Very Cherry', bild: 'produkte/eaa-cherry.webp', shop: 'https://gigasnutrition.com/products/eaa-xtreme-gn-laboratories?variant=43147590336746' },
+        'eaa-peach': { name: 'Ice Tea Peach', bild: 'produkte/eaa-peach.webp', shop: 'https://gigasnutrition.com/products/eaa-xtreme-gn-laboratories?variant=43147590533354' },
+        'eaa-lemon': { name: 'Ice Tea Lemon', bild: 'produkte/eaa-lemon.webp', shop: 'https://gigasnutrition.com/products/eaa-xtreme-gn-laboratories?variant=43147590467818' },
+        'eaa-waldmeister': { name: 'Waldmeister', bild: 'produkte/eaa-waldmeister.webp', shop: 'https://gigasnutrition.com/products/eaa-xtreme-gn-laboratories?variant=49672304558413' },
+        // Noch nicht getestet
+        'berserk-srg':         { name: 'Schwarz. Rot. Gold.', produkt: 'Berserk EAA', marke: 'GodsRage', getestet: false, bild: 'produkte/berserk-srg.webp', shop: 'https://gigasnutrition.com/products/berserker-eaa-gods-rage?variant=55105199702401' },
+        'berserk-sour-apple':  { name: 'Sour Apple Rings', produkt: 'Berserk EAA', marke: 'GodsRage', getestet: false, bild: 'produkte/berserk-sour-apple.webp', shop: 'https://gigasnutrition.com/products/berserker-eaa-gods-rage?variant=43147575591146' },
+        'berserk-sour-worms':  { name: 'Sour Worms', produkt: 'Berserk EAA', marke: 'GodsRage', getestet: false, bild: 'produkte/berserk-sour-worms.webp', shop: 'https://gigasnutrition.com/products/berserker-eaa-gods-rage?variant=54580164886913' },
+        'berserk-white-beast': { name: 'White Beast', produkt: 'Berserk EAA', marke: 'GodsRage', getestet: false, bild: 'produkte/berserk-white-beast.webp', shop: 'https://gigasnutrition.com/products/berserker-eaa-gods-rage?variant=55488496501121' },
+      },
+    };
+
+    // Ranglisten: Reihenfolge = Platzierung. Mehrere Sorten in einem Eintrag = geteilter Platz.
+    // "hinweis" (optional) erscheint als orange Box.
+    const RANKINGS = {
+      proteinpulver: {
+        reispudding: [
+          { sorten: ['lemon'],    text: 'Schmeckt 1:1 wie ein Zitronenkuchen.' },
+          { sorten: ['amarena'],  text: 'Sehr ähnlich wie das Amarena-Kirsch-Kugeleis.' },
+          { sorten: ['halb10'],   text: 'Ähnlich wie so ein Ferrero-White-Produkt.' },
+          { sorten: ['milchreis', 'snickerdoodle', 'cinnamon-roll'], text: 'Alle mit etwas unterschiedlicher Zimtnote und auf ihre Art und Weise sehr geil.' },
+          { sorten: ['apfelkuchen'], text: 'Einfach fast 1:1 das Innere vom Apfelkuchen.', hinweis: 'Ausnahmeempfehlung: Das hier unbedingt warm essen!' },
+        ],
+        shake: [
+          { sorten: ['hc-wuermer'],    text: '1:1 wie die Orangen Würmer.', hinweis: 'Achtung: SAUER' },
+          { sorten: ['snickerdoodle'], text: 'Schmeckt wie die Milch, die nach einer Schüssel Cini Minis übrig bleibt.' },
+          { sorten: ['hc-birne'],      text: 'Gefühlt 1:1 normaler Birnensaft.', hinweis: 'Achtung: SÜẞ' },
+          { sorten: ['hc-froesche'],   text: 'Fast genau wie die grünen Frösche, eher dezenter.' },
+          { sorten: ['vc-gold-beast'], text: 'Gefühlt 1:1 normaler Ananassaft.', hinweis: 'Achtung: sehr süß' },
+        ],
+        porridge: [
+          { sorten: ['choc-crema'],      text: 'Wie Vollmilch-Kakaopulver.' },
+          { sorten: ['haselnuss'],       text: 'Eher wie dunkle Schokolade / Nutella.' },
+          { sorten: ['choco-croissant'], text: 'Weniger intensiv, leichte Teignote.' },
+          { sorten: ['milchreis'],       text: 'Zimt-Allrounder, gerne auch mit einem Schoko-Whey kombiniert.' },
+          { sorten: ['brownie'],         text: 'Insgesamt ausgeglichene, angenehme Schokonote.' },
+        ],
+      },
+      eaa: {
+        wasser: [
+          { sorten: ['eaa-pina-colada'],     text: 'WIRKLICH 1:1 wie der Cocktail.' },
+          { sorten: ['eaa-blueberry-kokos'], text: 'Sehr leckere, fruchtige Kokosnote.' },
+          { sorten: ['eaa-mango'],           text: 'Sehr ähnlich wie ein Mangosaft.' },
+          { sorten: ['eaa-orange-apple'],    text: 'Schmeckt sehr ähnlich wie ein Apfelsaft.' },
+          { sorten: ['eaa-cherry'],          text: 'Schmeckt wie diese roten Kinder-Em-eukal-Hustenbonbons.' },
+          { sorten: ['eaa-peach'],           text: 'Das leckerste Pfirsich-EAA, das es gibt – fast 1:1 wie der Eistee.' },
+          { sorten: ['eaa-lemon'],           text: 'Das leckerste Zitronen-EAA, das es gibt – fast 1:1 wie der Eistee.' },
+          { sorten: ['eaa-waldmeister'],     text: 'Überhaupt nicht mein Geschmack – Waldmeister-Fans aus der Community sind aber sehr begeistert.' },
+        ],
+      },
+    };
+
+    // Rezepte: erscheinen unter der passenden Rangliste.
+    // "bild" = Dateiname im Repo (z. B. 'rezept-reispudding.jpg'). Leer lassen = Platzhalter "Foto folgt".
+    // "folgt: true" = statt der Rezept-Karte nur die kleine Notiz "Rezepte folgen".
+    // Vorlage für ein fertiges Rezept:
+    //   { kategorie: 'proteinpulver', verwendung: 'reispudding', titel: 'Mein Protein-Reispudding', bild: 'produkte/rezept-reispudding.jpg',
+    //     makros: ['45 g Protein', '520 kcal', '10 Min.'], zutaten: ['…'], zubereitung: ['…'] },
+    const REZEPTE = [
+      { kategorie: 'proteinpulver', verwendung: 'reispudding', folgt: true },
+      { kategorie: 'proteinpulver', verwendung: 'porridge',    folgt: true },
+    ];
+
+    // ─── Ab hier nichts ändern ─────────────────────────────────────
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    const plain = v => VERWENDUNGEN[v].replace(/^\S+\s/, ''); // ohne Emoji
+    // Hängt an jeden GIGAS-Link automatisch meinen Ref-Code an (ref=freitag)
+    const ref = url => { try { const u = new URL(url); u.searchParams.set('ref', 'freitag'); return u.toString(); } catch (e) { return url; } };
+
+    function videoLabel(url) {
+      if (url.includes('youtube') || url.includes('youtu.be')) return '▶ Video auf YouTube';
+      if (url.includes('tiktok')) return '▶ Video auf TikTok';
+      return '▶ Video auf Instagram';
+    }
+
+    function go(katId, verw) { history.replaceState(null, '', '#' + katId + '/' + verw); render(katId, verw); }
+
+    function render(katId, verw) {
+      const kat = KATEGORIEN.find(k => k.id === katId) || KATEGORIEN[0];
+      if (!kat.verwendungen.includes(verw)) verw = kat.verwendungen[0];
+
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.id === kat.id));
+      document.getElementById('cat-intro').textContent = kat.intro || '';
+      const info = document.getElementById('info');
+      info.innerHTML = kat.info ? `ℹ️ <b>Gut zu wissen:</b> ${esc(kat.info)}` : '';
+      info.style.display = kat.info ? '' : 'none';
+      const zusatz = document.getElementById('verw-text');
+      zusatz.textContent = (kat.texte && kat.texte[verw]) || '';
+      zusatz.style.display = zusatz.textContent ? '' : 'none';
+
+      // Unter-Reiter (nur wenn mehrere Verwendungen)
+      const sub = document.getElementById('subtabs');
+      sub.style.display = kat.verwendungen.length > 1 ? '' : 'none';
+      sub.innerHTML = kat.verwendungen.map(v =>
+        `<button class="subtab${v === verw ? ' active' : ''}" type="button" data-v="${v}">${esc(VERWENDUNGEN[v])}</button>`).join('');
+      sub.querySelectorAll('.subtab').forEach(b => b.addEventListener('click', () => go(kat.id, b.dataset.v)));
+
+      // Rangliste
+      const katSorten = SORTEN[kat.id] || {};
+      const liste = ((RANKINGS[kat.id] || {})[verw] || [])
+        .map(e => ({ ...e, items: e.sorten.filter(id => katSorten[id]).map(id => ({ marke: 'GN Laboratories', ...katSorten[id] })) }))
+        .filter(e => e.items.length);
+      const titel = s => (s.produkt ? `<span class="prod">${esc(s.produkt)}</span> ` : '') + esc(s.name);
+      const edition = s => s.limited === true ? 'Limited Edition' : (s.limited || '');
+      const thumb = s => s.bild
+        ? `<img src="${esc(s.bild)}" alt="${esc([s.marke, s.produkt, s.name].filter(Boolean).join(' '))}" loading="lazy" width="300" height="300" />`
+        : `<div class="thumb-ph">${s.limited ? esc(edition(s)) : 'Kein Bild'}</div>`;
+      const tag2kg = s => s.shop2kg ? '<span class="tag tag-2kg">auch 2 kg</span>' : '';
+      const tagsVon = s => [s.typ, edition(s)].filter(Boolean)
+        .map(t => `<span class="tag">${esc(t)}</span>`).join('');
+      const chip = s => `<span class="sorte">${s.bild ? `<img src="${esc(s.bild)}" alt="" loading="lazy" width="300" height="300" />` : ''}${s.produkt ? esc(s.produkt) + ' ' : ''}${esc(s.name)}${tagsVon(s)}${tag2kg(s)}</span>`;
+      const el = document.getElementById('list');
+      el.innerHTML = !liste.length
+        ? '<div class="empty">Hier kommen bald meine Testergebnisse – schau auf Instagram vorbei für die neuesten Reviews.</div>'
+        : liste.map((e, i) => {
+          const marken = [...new Set(e.items.map(s => s.marke).filter(Boolean))].join(' / ');
+          const typen = [...new Set(e.items.flatMap(s => [s.typ || kat.standardTyp, edition(s)]).filter(Boolean))];
+          let side = '';
+          if (e.items.length === 1) {
+            const s = e.items[0];
+            side = (s.shop ? `<a class="btn btn-shop" href="${esc(ref(s.shop))}" target="_blank" rel="noopener sponsored">Bei GIGAS kaufen →</a>` : '')
+                 + (s.shop2kg ? `<a class="link-2kg" href="${esc(ref(s.shop2kg))}" target="_blank" rel="noopener sponsored">Auch als 2 kg erhältlich →</a>` : '')
+                 + (s.video ? `<a class="btn btn-video" href="${esc(s.video)}" target="_blank" rel="noopener">${videoLabel(s.video)}</a>` : '');
+          } else {
+            side = e.items.filter(s => s.shop || s.video).map(s => `<div><b>${esc(s.name)}:</b> `
+              + [s.shop ? `<a href="${esc(ref(s.shop))}" target="_blank" rel="noopener sponsored">Kaufen</a>` : '',
+                 s.shop2kg ? `<a href="${esc(ref(s.shop2kg))}" target="_blank" rel="noopener sponsored">2 kg</a>` : '',
+                 s.video ? `<a href="${esc(s.video)}" target="_blank" rel="noopener">Video</a>` : ''].filter(Boolean).join(' · ')
+              + '</div>').join('');
+            if (side) side = `<div class="side-multi">${side}</div>`;
+          }
+          return `
+        <article class="product${i === 0 ? ' top' : ''}${side ? '' : ' noside'}">
+          <div class="rank">#${i + 1}</div>
+          <div class="pmain">
+            <div class="thumbs${e.items.length > 1 ? ' multi' : ''}">${e.items.map(thumb).join('')}</div>
+            <div>
+              ${marken ? `<div class="brand">${esc(marken)}</div>` : ''}
+              <h3 class="name">${e.items.map(titel).join(' / ')}</h3>
+              ${typen.length ? `<div class="tags">${typen.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+              <p class="verdict">${esc(e.text)}</p>
+              ${e.hinweis ? `<span class="hint">⚠ ${esc(e.hinweis)}</span>` : ''}
+            </div>
+          </div>
+          ${side ? `<div class="side">${side}</div>` : ''}
+        </article>`; }).join('');
+
+      // Alle getesteten Sorten (ohne Clear Whey)
+      const anzeigeName = s => (s.produkt ? s.produkt + ' ' : '') + s.name;
+      const sortiert = Object.values(katSorten)
+        .sort((a, b) => anzeigeName(a).localeCompare(anzeigeName(b), 'de'));
+      const alle = sortiert.filter(s => s.getestet !== false);
+      const offen = sortiert.filter(s => s.getestet === false);
+      // "Noch nicht getestet" nach Proteinpulver-Kategorie gruppieren (Limited ohne eigenen Typ = eigene Gruppe)
+      const gruppeVon = s => (s.limited && !s.typ) ? 'Limited Edition' : (s.typ || kat.standardTyp || s.produkt || 'Weitere');
+      const reihenfolge = ['Dairy Whey', 'Limited Edition', 'Isolat', 'Casein', 'Vegan', 'Clear Whey'];
+      const gruppenNamen = [...new Set(offen.map(gruppeVon))]
+        .sort((a, b) => (reihenfolge.indexOf(a) + 1 || 99) - (reihenfolge.indexOf(b) + 1 || 99));
+      const gruppen = gruppenNamen.map(name => ({ name, sorten: offen.filter(s => gruppeVon(s) === name) }));
+      const chipInGruppe = (s, gruppe) => {
+        const ed = edition(s);
+        return `<span class="sorte">${s.bild ? `<img src="${esc(s.bild)}" alt="" loading="lazy" width="300" height="300" />` : ''}${s.produkt && s.produkt !== gruppe ? esc(s.produkt) + ' ' : ''}${esc(s.name)}${ed && ed !== gruppe ? `<span class="tag">${esc(ed)}</span>` : ''}${tag2kg(s)}</span>`;
+      };
+      const nurOffen = kat.uebersicht === 'offen';
+      document.getElementById('overview').innerHTML = !kat.uebersicht || !(nurOffen ? offen.length : alle.length) ? '' : `
+        <div class="overview">
+          ${nurOffen ? '' : `
+          <h3>Alle getesteten Sorten <span>(${alle.length})</span></h3>
+          <p>Jede dieser Sorten habe ich selbst probiert.</p>
+          <div class="sorten">${alle.map(chip).join('')}</div>`}
+          ${offen.length ? `
+          <h3 class="overview-sub${nurOffen ? ' first' : ''}">Noch nicht getestet <span>(${offen.length})</span></h3>
+          ${gruppen.map(g => `
+            <p class="gruppe">${esc(g.name)} <span>(${g.sorten.length})</span></p>
+            <div class="sorten sorten-offen">${g.sorten.map(s => chipInGruppe(s, g.name)).join('')}</div>`).join('')}` : ''}
+          ${(kat.tipps || []).map(t => `<div class="tipp"><p class="label">💡 ${esc(t.titel)}</p><p>${esc(t.text)}</p></div>`).join('')}
+        </div>`;
+
+      // Rezept
+      const r = REZEPTE.find(x => x.kategorie === kat.id && x.verwendung === verw);
+      const sieger = liste[0] && liste[0].items.length === 1 ? liste[0].items[0] : null;
+      document.getElementById('recipe').innerHTML = !r ? '' : r.folgt ? '<p class="recipe-soon">🍳 Rezepte folgen</p>' : `
+        <div class="recipe">
+          ${r.bild
+            ? `<img class="recipe-img" src="${esc(r.bild)}" alt="${esc(r.titel)}" loading="lazy" />`
+            : `<div class="recipe-img-ph">Foto folgt</div>`}
+          <div class="recipe-body">
+            <p class="label">Mein Rezept · ${esc(plain(verw))}</p>
+            <h3 class="recipe-title">${esc(r.titel)}</h3>
+            ${r.makros && r.makros.length ? `<div class="chips">${r.makros.map(m => `<span class="chip">${esc(m)}</span>`).join('')}</div>` : ''}
+            <div class="recipe-cols">
+              <div><h4>Zutaten</h4><ul>${(r.zutaten || []).map(z => `<li>${esc(z)}</li>`).join('')}</ul></div>
+              <div><h4>Zubereitung</h4><ol>${(r.zubereitung || []).map(z => `<li>${esc(z)}</li>`).join('')}</ol></div>
+            </div>
+            ${sieger ? `<div class="recipe-tip"><span>Mein Testsieger dafür: <b>${[sieger.marke, sieger.produkt, sieger.name].filter(Boolean).map(esc).join(' ')}</b></span>
+              ${sieger.shop ? `<a class="btn btn-shop" href="${esc(ref(sieger.shop))}" target="_blank" rel="noopener sponsored">Bei GIGAS kaufen →</a>` : ''}</div>` : ''}
+          </div>
+        </div>`;
+    }
+
+    // Reiter aufbauen
+    document.getElementById('tabs').innerHTML = KATEGORIEN.map(k => {
+      const n = Object.values(SORTEN[k.id] || {}).filter(s => s.getestet !== false).length; // ungetestete zählen nicht mit
+      return `<button class="tab" type="button" data-id="${k.id}">${esc(k.name)}<span class="tab-count">${n}</span></button>`;
+    }).join('');
+    document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+      const k = KATEGORIEN.find(x => x.id === t.dataset.id);
+      go(k.id, k.verwendungen[0]);
+    }));
+
+    // Direktlinks, z. B. ranking.html#proteinpulver/porridge oder ranking.html#eaa
+    const fromHash = () => { const [k, v] = location.hash.slice(1).split('/'); render(k, v); };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+
+    // Rabattcode kopieren
+    document.getElementById('code-btn').addEventListener('click', () => {
+      navigator.clipboard.writeText('FREITAG');
+      const c = document.getElementById('code-copied');
+      c.style.opacity = '1';
+      setTimeout(() => c.style.opacity = '0', 1800);
+    });
+  </script>
+</body>
+</html>
