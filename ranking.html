@@ -113,6 +113,15 @@
     .sorten-offen .sorte { background: transparent; border-style: dashed; color: var(--grey); }
     .sorten-offen .sorte img { opacity: .55; }
     .tipp + .tipp { margin-top: 1rem; }
+    .sorte-video { transition: border-color .2s, color .2s; }
+    .sorte-video:hover { border-color: var(--orange); color: var(--orange); }
+    .sorte .play { color: var(--orange); font-size: .7rem; margin-left: .1rem; }
+    .video-jump { display: inline-block; margin: -.6rem 0 1.4rem; background: none; border: 1px solid var(--border); border-radius: 2px; padding: .45rem .9rem; color: var(--orange); font-family: var(--dm); font-size: .78rem; font-weight: 700; letter-spacing: .06em; cursor: pointer; transition: background .2s; }
+    .video-jump:hover { background: rgba(232,101,10,.1); }
+    .arten { scroll-margin-top: 90px; }
+    .arten-grid { display: grid; grid-template-columns: 300px 1fr; gap: 1.5rem; align-items: start; margin-top: .4rem; }
+    .arten-grid video { width: 100%; aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--border); border-radius: 4px; display: block; }
+    .arten-grid .tipp:first-child { margin-top: 0; }
     .tipp { margin-top: 2rem; background: var(--bg3); border: 1px solid var(--border); border-left: 3px solid var(--orange); border-radius: 4px; padding: 1.3rem 1.5rem; }
     .tipp .label { margin-bottom: .5rem; color: var(--orange); font-size: .7rem; }
     .overview .tipp p:last-child { color: var(--grey); font-size: .9rem; line-height: 1.7; margin: 0; }
@@ -162,6 +171,8 @@
 
     /* RESPONSIVE */
     @media (max-width: 860px) {
+      .arten-grid { grid-template-columns: 1fr; }
+      .arten-grid video { max-width: 360px; margin: 0 auto; }
       .criteria { grid-template-columns: 1fr; }
       .product { grid-template-columns: 50px 1fr; gap: 1rem 1.2rem; padding: 1.4rem 1.2rem; }
       .rank { font-size: 2.8rem; }
@@ -212,6 +223,7 @@
       <div class="tabs" id="tabs"></div>
       <div class="subtabs" id="subtabs"></div>
       <p class="cat-intro" id="cat-intro"></p>
+      <button class="video-jump" id="video-jump" type="button">▶ Video: Proteinpulver-Arten im Vergleich</button>
       <p class="verw-text" id="verw-text"></p>
       <div class="list" id="list"></div>
       <p class="info" id="info"></p>
@@ -264,6 +276,14 @@
     const KATEGORIEN = [
       { id: 'proteinpulver', name: 'Proteinpulver', verwendungen: ['reispudding', 'shake', 'porridge'],
         standardTyp: 'Dairy Whey', uebersicht: true,
+        intro: 'Hinweis: Die Rangliste aktualisiert sich ab und zu – je nach genauem Rezept und Verhältnis zu anderen Zutaten (z. B. Reispulver) entwickeln sich bei mir immer wieder neue Tendenzen.',
+        // Erklärvideo neben den Tipp-Boxen (Datei liegt im Ordner videos/)
+        video: {
+          titel: 'Der ultimative GN-Proteinpulver-Vergleich',
+          text: 'Preis, Eiweißanteil & Geschmack – Whey, Isolat, Casein, Vegan und Clear Whey im direkten Vergleich.',
+          datei: 'videos/proteinpulver-arten.mp4',
+          poster: 'videos/proteinpulver-arten.jpg',
+        },
         // "Gut zu wissen"-Box unter der Rangliste (nur in dieser Kategorie)
         info: 'Beim Dairy Whey sind die Geschmäcker von GodsRage und GN Laboratories fast alle identisch – sie haben nur andere Namen.',
         // Tipp-Boxen unter der Sortenübersicht
@@ -294,36 +314,36 @@
     const SORTEN = {
       proteinpulver: {
         'amarena': { name: 'Amarena Cherry Joghurt', bild: 'produkte/amarena.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54579966280065' },
-        'apfelkuchen': { name: 'Apfelkuchen', bild: 'produkte/apfelkuchen.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55792343253377' },
+        'apfelkuchen': { name: 'Apfelkuchen', bild: 'produkte/apfelkuchen.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55792343253377', video: 'https://www.instagram.com/p/Df9rknPxnrD/' },
         'banana': { name: 'Banana Cream', bild: 'produkte/banana.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564581098' },
         'blueberry': { name: 'Blueberry Cheesecake', bild: 'produkte/blueberry.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54579975586177' },
         'choc-crema': { name: 'Chocolate Crema', bild: 'produkte/choc-crema.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564253418', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=43147599741162' },
         'choc-crema-casein': { name: 'Chocolate Crema', typ: 'Casein', bild: 'produkte/choc-crema-casein.webp', shop: 'https://gigasnutrition.com/products/100-dairy-casein-900g-gn?variant=43147562418410' },
-        'choco-croissant': { name: 'Choco Croissant', bild: 'produkte/choco-croissant.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55573581365633' },
-        'cinnamon-roll': { name: 'Cinnamon Roll', bild: 'produkte/cinnamon-roll.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=47035176026445' },
-        'cocos-white': { name: 'Cocos White Chocolate', bild: 'produkte/cocos-white.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54153031549313' },
+        'choco-croissant': { name: 'Choco Croissant', bild: 'produkte/choco-croissant.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55573581365633', video: 'https://www.instagram.com/p/DdywCEcN8uN/' },
+        'cinnamon-roll': { name: 'Cinnamon Roll', bild: 'produkte/cinnamon-roll.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=47035176026445', video: 'https://www.instagram.com/p/DZzp0EnN_Vl/' },
+        'cocos-white': { name: 'Cocos White Chocolate', bild: 'produkte/cocos-white.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54153031549313', video: 'https://www.instagram.com/p/DcoNg0eqTAA/' },
         'cookies': { name: 'Cookies and Cream', bild: 'produkte/cookies.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564515562', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=43147599905002' },
-        'halb10': { name: 'Halb 10 in Deutschland', bild: 'produkte/halb10.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564843242' },
-        'haselnuss': { name: 'Haselnuss-Nougat', bild: 'produkte/haselnuss.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564941546' },
+        'halb10': { name: 'Halb 10 in Deutschland', bild: 'produkte/halb10.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564843242', video: 'https://www.instagram.com/p/DZzp0EnN_Vl/' },
+        'haselnuss': { name: 'Haselnuss-Nougat', bild: 'produkte/haselnuss.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564941546', video: 'https://www.instagram.com/p/DeEicXOtK8k/' },
         'ice-coffee': { name: 'Ice Coffee', bild: 'produkte/ice-coffee.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564974314' },
-        'lemon': { name: 'Lemon Cheesecake', bild: 'produkte/lemon.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55269546885505' },
-        'milchreis': { name: 'Milchreis Zimt', bild: 'produkte/milchreis.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564384490', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=43856568058090' },
-        'milchreis-vegan': { name: 'Milchreis Zimt', typ: 'Vegan', bild: 'produkte/milchreis-vegan.webp', shop: 'https://gigasnutrition.com/products/no-milk-veganes-proteinpulver-1000g?variant=55573819588993' },
-        'moehrenkuchen': { name: 'Möhrenkuchen', bild: 'produkte/moehrenkuchen.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55792339779969' },
+        'lemon': { name: 'Lemon Cheesecake', bild: 'produkte/lemon.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55269546885505', video: 'https://www.instagram.com/p/DYuGKucNfbG/' },
+        'milchreis': { name: 'Milchreis Zimt', bild: 'produkte/milchreis.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564384490', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=43856568058090', video: 'https://www.instagram.com/p/Db0Jf6LNyLl/' },
+        'milchreis-vegan': { name: 'Milchreis Zimt', typ: 'Vegan', bild: 'produkte/milchreis-vegan.webp', shop: 'https://gigasnutrition.com/products/no-milk-veganes-proteinpulver-1000g?variant=55573819588993', video: 'https://www.instagram.com/p/Db0Jf6LNyLl/' },
+        'moehrenkuchen': { name: 'Möhrenkuchen', bild: 'produkte/moehrenkuchen.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55792339779969', video: 'https://www.instagram.com/p/DbBVi7gtgFQ/' },
         'peanuts': { name: 'Peanuts at all cost', bild: 'produkte/peanuts.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55105188299137' },
-        'snickerdoodle': { name: 'Snickerdoodle', bild: 'produkte/snickerdoodle.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564646634' },
-        'stracciatella': { name: 'Stracciatella', bild: 'produkte/stracciatella.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55792342794625' },
+        'snickerdoodle': { name: 'Snickerdoodle', bild: 'produkte/snickerdoodle.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564646634', video: 'https://www.instagram.com/p/DYuGKucNfbG/' },
+        'stracciatella': { name: 'Stracciatella', bild: 'produkte/stracciatella.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55792342794625', video: 'https://www.instagram.com/p/DcRAF1KNZ0s/' },
         'strawberry': { name: 'Strawberry Crema', bild: 'produkte/strawberry.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564417258' },
         'brownie': { name: 'Triple Chocolate Brownie', bild: 'produkte/brownie.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564613866', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=43147600003306' },
-        'schnitte': { name: 'Whey Schnitte', bild: 'produkte/schnitte.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564810474' },
+        'schnitte': { name: 'Whey Schnitte', bild: 'produkte/schnitte.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564810474', video: 'https://www.instagram.com/p/DYuGKucNfbG/' },
         'white-choc': { name: 'White Chocolate', bild: 'produkte/white-choc.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564286186', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=53984529514881' },
-        'american-brownie': { name: 'American Chocolate Brownie', limited: true, bild: 'produkte/american-brownie.webp' },
+        'american-brownie': { name: 'American Chocolate Brownie', limited: true, bild: 'produkte/american-brownie.webp', video: 'https://www.instagram.com/p/DcRAF1KNZ0s/' },
         'spekulatius':        { name: 'Spekulatius', limited: 'Winter Edition', getestet: false, bild: 'produkte/spekulatius.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518284149121' },
         'lebkuchen':          { name: 'Lebkuchen', limited: 'Winter Edition', getestet: false, bild: 'produkte/lebkuchen.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518287098241' },
         'marzipankartoffeln': { name: 'Marzipankartoffeln', limited: 'Winter Edition', getestet: false, bild: 'produkte/marzipankartoffeln.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518288638337' },
         // Noch nicht getestet
         'cafe-frappe':   { name: 'Cafe Frappe',   getestet: false, bild: 'produkte/cafe-frappe.webp',   shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564777706' },
-        'cocos-dream':   { name: 'Cocos Dream',   getestet: false, bild: 'produkte/cocos-dream.webp',   shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54579983384961' },
+        'cocos-dream':   { name: 'Cocos Dream', bild: 'produkte/cocos-dream.webp',   shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54579983384961', video: 'https://www.instagram.com/p/DgC21cqRkIx/' },
         'iced-matcha':   { name: 'Iced Matcha',   getestet: false, bild: 'produkte/iced-matcha.webp',   shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=55508997734785' },
         'pistazie':      { name: 'Pistazie',      getestet: false, bild: 'produkte/pistazie.webp',      shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564908778' },
         'pumpkin-pie':   { name: 'Pumpkin Pie',   getestet: false, limited: 'Halloween Edition', bild: 'produkte/pumpkin-pie.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56420769399169' },
@@ -338,10 +358,10 @@
         'isolat-brownie':    { name: 'Triple Chocolate Brownie', typ: 'Isolat', getestet: false, bild: 'produkte/isolat-brownie.webp', shop: 'https://gigasnutrition.com/products/gn-dairy-whey-isolat-750g?variant=49119634129229' },
         'isolat-vanilla':    { name: 'Vanilla Crema', typ: 'Isolat', getestet: false, bild: 'produkte/isolat-vanilla.webp', shop: 'https://gigasnutrition.com/products/gn-dairy-whey-isolat-750g?variant=43147562844394' },
         // Clear Whey
-        'hc-wuermer': { name: 'Saure Würmer', produkt: 'HydroClear', typ: 'Clear Whey', bild: 'produkte/hc-wuermer.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55105177846145' },
+        'hc-wuermer': { name: 'Saure Würmer', produkt: 'HydroClear', typ: 'Clear Whey', bild: 'produkte/hc-wuermer.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55105177846145', video: 'https://www.instagram.com/p/DdoxMCgNT7p/' },
         'hc-birne': { name: 'Birnensaft', produkt: 'HydroClear', typ: 'Clear Whey', bild: 'produkte/hc-birne.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55509045608833' },
-        'hc-froesche': { name: 'Grüne Frösche', produkt: 'HydroClear', typ: 'Clear Whey', bild: 'produkte/hc-froesche.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55105176273281' },
-        'vc-gold-beast': { name: 'Gold Beast', produkt: 'VikingClear', typ: 'Clear Whey', marke: 'GodsRage', bild: 'produkte/vc-gold-beast.webp', shop: 'https://gigasnutrition.com/products/viking-clear-750g?variant=55795897565569' },
+        'hc-froesche': { name: 'Grüne Frösche', produkt: 'HydroClear', typ: 'Clear Whey', bild: 'produkte/hc-froesche.webp', shop: 'https://gigasnutrition.com/products/hydro-clear-whey-isolat-750g?variant=55105176273281', video: 'https://www.instagram.com/p/DffLr3MKckj/' },
+        'vc-gold-beast': { name: 'Gold Beast', produkt: 'VikingClear', typ: 'Clear Whey', marke: 'GodsRage', bild: 'produkte/vc-gold-beast.webp', shop: 'https://gigasnutrition.com/products/viking-clear-750g?variant=55795897565569', video: 'https://www.instagram.com/p/DbBVi7gtgFQ/' },
         'vc-kaktuseis':   { name: 'Kaktuseis', produkt: 'VikingClear', typ: 'Clear Whey', marke: 'GodsRage', limited: 'Summer Edition', getestet: false, bild: 'produkte/vc-kaktuseis.webp', shop: 'https://gigasnutrition.com/products/viking-clear-750g?variant=55792630268289' },
         'vc-powerblue':   { name: 'Powerblue', produkt: 'VikingClear', typ: 'Clear Whey', marke: 'GodsRage', getestet: false, bild: 'produkte/vc-powerblue.webp', shop: 'https://gigasnutrition.com/products/viking-clear-750g?variant=55509337670017' },
         'vc-white-beast': { name: 'White Beast', produkt: 'VikingClear', typ: 'Clear Whey', marke: 'GodsRage', getestet: false, bild: 'produkte/vc-white-beast.webp', shop: 'https://gigasnutrition.com/products/viking-clear-750g?variant=55509369094529' },
@@ -442,6 +462,7 @@
 
       document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.id === kat.id));
       document.getElementById('cat-intro').textContent = kat.intro || '';
+      document.getElementById('video-jump').style.display = kat.video ? '' : 'none';
       const info = document.getElementById('info');
       info.innerHTML = kat.info ? `ℹ️ <b>Gut zu wissen:</b> ${esc(kat.info)}` : '';
       info.style.display = kat.info ? '' : 'none';
@@ -469,7 +490,11 @@
       const tag2kg = s => s.shop2kg ? '<span class="tag tag-2kg">auch 2 kg</span>' : '';
       const tagsVon = s => [s.typ, edition(s)].filter(Boolean)
         .map(t => `<span class="tag">${esc(t)}</span>`).join('');
-      const chip = s => `<span class="sorte">${s.bild ? `<img src="${esc(s.bild)}" alt="" loading="lazy" width="300" height="300" />` : ''}${s.produkt ? esc(s.produkt) + ' ' : ''}${esc(s.name)}${tagsVon(s)}${tag2kg(s)}</span>`;
+      // Kachel: mit Instagram-Video als Link (▶), sonst normale Kachel
+      const kachel = (s, inner) => s.video
+        ? `<a class="sorte sorte-video" href="${esc(s.video)}" target="_blank" rel="noopener" title="Video auf Instagram ansehen">${inner}<span class="play">▶</span></a>`
+        : `<span class="sorte">${inner}</span>`;
+      const chip = s => kachel(s, `${s.bild ? `<img src="${esc(s.bild)}" alt="" loading="lazy" width="300" height="300" />` : ''}${s.produkt ? esc(s.produkt) + ' ' : ''}${esc(s.name)}${tagsVon(s)}${tag2kg(s)}`);
       const el = document.getElementById('list');
       el.innerHTML = !liste.length
         ? '<div class="empty">Hier kommen bald meine Testergebnisse – schau auf Instagram vorbei für die neuesten Reviews.</div>'
@@ -520,21 +545,30 @@
       const gruppen = gruppenNamen.map(name => ({ name, sorten: offen.filter(s => gruppeVon(s) === name) }));
       const chipInGruppe = (s, gruppe) => {
         const ed = edition(s);
-        return `<span class="sorte">${s.bild ? `<img src="${esc(s.bild)}" alt="" loading="lazy" width="300" height="300" />` : ''}${s.produkt && s.produkt !== gruppe ? esc(s.produkt) + ' ' : ''}${esc(s.name)}${ed && ed !== gruppe ? `<span class="tag">${esc(ed)}</span>` : ''}${tag2kg(s)}</span>`;
+        return kachel(s, `${s.bild ? `<img src="${esc(s.bild)}" alt="" loading="lazy" width="300" height="300" />` : ''}${s.produkt && s.produkt !== gruppe ? esc(s.produkt) + ' ' : ''}${esc(s.name)}${ed && ed !== gruppe ? `<span class="tag">${esc(ed)}</span>` : ''}${tag2kg(s)}`);
       };
+      const tippsHtml = (kat.tipps || []).map(t => `<div class="tipp"><p class="label">💡 ${esc(t.titel)}</p><p>${esc(t.text)}</p></div>`).join('');
       const nurOffen = kat.uebersicht === 'offen';
       document.getElementById('overview').innerHTML = !kat.uebersicht || !(nurOffen ? offen.length : alle.length) ? '' : `
         <div class="overview">
           ${nurOffen ? '' : `
           <h3>Alle getesteten Sorten <span>(${alle.length})</span></h3>
-          <p>Jede dieser Sorten habe ich selbst probiert.</p>
+          <p>Jede dieser Sorten habe ich selbst probiert. Sorten mit <span style="color:var(--orange)">▶</span> haben ein Video auf Instagram – einfach antippen.</p>
           <div class="sorten">${alle.map(chip).join('')}</div>`}
           ${offen.length ? `
           <h3 class="overview-sub${nurOffen ? ' first' : ''}">Noch nicht getestet <span>(${offen.length})</span></h3>
           ${gruppen.map(g => `
             <p class="gruppe">${esc(g.name)} <span>(${g.sorten.length})</span></p>
             <div class="sorten sorten-offen">${g.sorten.map(s => chipInGruppe(s, g.name)).join('')}</div>`).join('')}` : ''}
-          ${(kat.tipps || []).map(t => `<div class="tipp"><p class="label">💡 ${esc(t.titel)}</p><p>${esc(t.text)}</p></div>`).join('')}
+          ${kat.video ? `
+          <div class="arten" id="arten-video">
+            <h3 class="overview-sub">${esc(kat.video.titel)}</h3>
+            <p>${esc(kat.video.text)}</p>
+            <div class="arten-grid">
+              <video controls playsinline preload="none" poster="${esc(kat.video.poster)}" src="${esc(kat.video.datei)}"></video>
+              <div>${tippsHtml}</div>
+            </div>
+          </div>` : tippsHtml}
         </div>`;
 
       // Rezept
@@ -573,6 +607,12 @@
     const fromHash = () => { const [k, v] = location.hash.slice(1).split('/'); render(k, v); };
     fromHash();
     window.addEventListener('hashchange', fromHash);
+
+    // Sprunglink zum Erklärvideo (ohne die Adresse zu ändern, damit der Reiter erhalten bleibt)
+    document.getElementById('video-jump').addEventListener('click', () => {
+      const v = document.getElementById('arten-video');
+      if (v) v.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     // Rabattcode kopieren
     document.getElementById('code-btn').addEventListener('click', () => {
