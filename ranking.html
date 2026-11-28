@@ -338,9 +338,9 @@
         'schnitte': { name: 'Whey Schnitte', bild: 'produkte/schnitte.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564810474', video: 'https://www.instagram.com/p/DYuGKucNfbG/' },
         'white-choc': { name: 'White Chocolate', bild: 'produkte/white-choc.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564286186', shop2kg: 'https://gigasnutrition.com/products/gn-dairy-whey-proteinpulver-2kg-grosspackung?variant=53984529514881' },
         'american-brownie': { name: 'American Chocolate Brownie', limited: true, bild: 'produkte/american-brownie.webp', video: 'https://www.instagram.com/p/DcRAF1KNZ0s/' },
-        'spekulatius':        { name: 'Spekulatius', limited: 'Winter Edition', getestet: false, bild: 'produkte/spekulatius.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518284149121' },
-        'lebkuchen':          { name: 'Lebkuchen', limited: 'Winter Edition', getestet: false, bild: 'produkte/lebkuchen.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518287098241' },
-        'marzipankartoffeln': { name: 'Marzipankartoffeln', limited: 'Winter Edition', getestet: false, bild: 'produkte/marzipankartoffeln.webp', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518288638337' },
+        'spekulatius':        { name: 'Spekulatius', limited: 'Winter Edition', bild: 'produkte/spekulatius.webp', video: 'https://www.instagram.com/p/DgS6_5oRaN0/', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518284149121' },
+        'lebkuchen':          { name: 'Lebkuchen', limited: 'Winter Edition', bild: 'produkte/lebkuchen.webp', video: 'https://www.instagram.com/p/DgS6_5oRaN0/', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518287098241' },
+        'marzipankartoffeln': { name: 'Marzipankartoffeln', limited: 'Winter Edition', bild: 'produkte/marzipankartoffeln.webp', video: 'https://www.instagram.com/p/DgS6_5oRaN0/', shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=56518288638337' },
         // Noch nicht getestet
         'cafe-frappe':   { name: 'Cafe Frappe',   getestet: false, bild: 'produkte/cafe-frappe.webp',   shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=43147564777706' },
         'cocos-dream':   { name: 'Cocos Dream', bild: 'produkte/cocos-dream.webp',   shop: 'https://gigasnutrition.com/products/100-dairy-whey-1000g-gn?variant=54579983384961', video: 'https://www.instagram.com/p/DgC21cqRkIx/' },
@@ -396,18 +396,18 @@
     const RANKINGS = {
       proteinpulver: {
         reispudding: [
+          { sorten: ['spekulatius'], text: 'Schmeckt wie echte Spekulatius-Kekse – mein neuer Favorit.' },
           { sorten: ['lemon'],    text: 'Schmeckt 1:1 wie ein Zitronenkuchen.' },
-          { sorten: ['amarena'],  text: 'Sehr ähnlich wie das Amarena-Kirsch-Kugeleis.' },
+          { sorten: ['apfelkuchen', 'marzipankartoffeln'], text: 'Apfelkuchen: fast 1:1 das Innere vom Apfelkuchen. Marzipankartoffeln: deutliche Marzipannote, wie die Marzipankartoffeln zu Weihnachten.', hinweis: 'Ausnahmeempfehlung: Apfelkuchen unbedingt warm essen!' },
           { sorten: ['halb10'],   text: 'Ähnlich wie so ein Ferrero-White-Produkt.' },
           { sorten: ['milchreis', 'snickerdoodle', 'cinnamon-roll'], text: 'Alle mit etwas unterschiedlicher Zimtnote und auf ihre Art und Weise sehr geil.' },
-          { sorten: ['apfelkuchen'], text: 'Einfach fast 1:1 das Innere vom Apfelkuchen.', hinweis: 'Ausnahmeempfehlung: Das hier unbedingt warm essen!' },
         ],
         shake: [
           { sorten: ['hc-wuermer'],    text: '1:1 wie die Orangen Würmer.', hinweis: 'Achtung: SAUER' },
+          { sorten: ['spekulatius'],   text: 'Auch im Shake richtig lecker, wie flüssige Spekulatius-Kekse.' },
+          { sorten: ['marzipankartoffeln'], text: 'Deutliche Marzipannote, wie die Marzipankartoffeln zu Weihnachten.' },
           { sorten: ['snickerdoodle'], text: 'Schmeckt wie die Milch, die nach einer Schüssel Cini Minis übrig bleibt.' },
           { sorten: ['hc-birne'],      text: 'Gefühlt 1:1 normaler Birnensaft.', hinweis: 'Achtung: SÜẞ' },
-          { sorten: ['hc-froesche'],   text: 'Fast genau wie die grünen Frösche, eher dezenter.' },
-          { sorten: ['vc-gold-beast'], text: 'Gefühlt 1:1 normaler Ananassaft.', hinweis: 'Achtung: sehr süß' },
         ],
         porridge: [
           { sorten: ['choc-crema'],      text: 'Wie Vollmilch-Kakaopulver.' },
