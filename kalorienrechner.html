@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalorienrechner – Marvin Freitag Coaching</title>
+  <meta name="description" content="Kostenloser Kalorienrechner: Berechne deinen Grundumsatz, deinen Gesamtbedarf und deine Makros (Protein, Kohlenhydrate, Fett) – passend zu deinem Ziel Abnehmen, Halten oder Muskelaufbau." />
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/favicon.png" />
+  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#0d0d0d; --bg2:#111111; --bg3:#161616; --orange:#E8650A; --orange-dim:#b84e07;
+      --white:#f0ede8; --grey:#888880; --border:rgba(232,101,10,.18); --line:rgba(240,237,232,.12);
+      --protein:#E8650A; --carbs:#d9b26f; --fat:#8a8f98;
+      --bebas:'Bebas Neue',sans-serif; --dm:'DM Sans',sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: var(--dm); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input, select { font-family: var(--dm); }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 5vw; height: 64px; background: rgba(13,13,13,.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: var(--bebas); font-size: 1.45rem; letter-spacing: .08em; }
+    .nav-logo span { color: var(--orange); }
+    .back-link { font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); transition: color .2s; }
+    .back-link:hover { color: var(--orange); }
+
+    /* KOPF */
+    header { padding: 4.5rem 5vw 2rem; position: relative; overflow: hidden; }
+    header::after { content: ''; position: absolute; right: -60px; top: 10%; width: 2px; height: 80%; background: linear-gradient(to bottom, transparent, var(--orange), transparent); transform: rotate(15deg); opacity: .25; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .label { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); margin-bottom: .8rem; }
+    h1 { font-family: var(--bebas); font-size: clamp(2.8rem, 7vw, 5rem); line-height: .95; letter-spacing: .02em; margin-bottom: 1.2rem; }
+    h1 span { color: var(--orange); }
+    .intro { color: var(--grey); max-width: 640px; font-size: .95rem; }
+
+    /* RECHNER */
+    main { padding: 1rem 5vw 3rem; }
+    .calc { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.6rem; align-items: start; }
+    .card { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.8rem; position: relative; overflow: hidden; }
+    .card-title { font-family: var(--bebas); font-size: 1.5rem; letter-spacing: .05em; line-height: 1; margin-bottom: 1.4rem; }
+    .field { margin-bottom: 1.2rem; }
+    .field > label, .field-label { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); margin-bottom: .45rem; }
+    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+    .unit { position: relative; }
+    .unit input { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 2px; color: var(--white); font-size: 1rem; padding: .7rem 3.4rem .7rem .85rem; outline: none; transition: border-color .2s; }
+    .unit input:focus { border-color: var(--orange); }
+    .unit input[aria-invalid="true"] { border-color: #d9534f; }
+    .unit span { position: absolute; right: .85rem; top: 50%; transform: translateY(-50%); font-size: .78rem; color: var(--grey); pointer-events: none; }
+    .error { font-size: .74rem; color: #e57373; margin-top: .3rem; }
+    select { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 2px; color: var(--white); font-size: .95rem; padding: .7rem .85rem; outline: none; cursor: pointer; }
+    select:focus { border-color: var(--orange); }
+
+    .seg { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .seg button { flex: 1 1 0; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 2px; color: var(--grey); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .7rem .6rem; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+    .seg button:hover { color: var(--white); border-color: var(--orange); }
+    .seg button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #0d0d0d; }
+    .rate { margin-top: .8rem; padding: .9rem 1rem; border: 1px dashed var(--border); border-radius: 2px; }
+    .rate .field-label { margin-bottom: .5rem; }
+    .rate .seg button { font-size: .74rem; letter-spacing: .04em; padding: .55rem .5rem; }
+    .rate-hint { font-size: .78rem; color: var(--grey); margin-top: .5rem; }
+
+    .kfa-row { display: flex; gap: .6rem; align-items: stretch; }
+    .kfa-row .unit { flex: 1; }
+    .kfa-btn { background: none; border: 1px solid var(--border); border-radius: 2px; color: var(--orange); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 0 .9rem; cursor: pointer; white-space: nowrap; transition: background .2s; }
+    .kfa-btn:hover { background: rgba(232,101,10,.1); }
+    .field-help { font-size: .74rem; color: var(--grey); margin-top: .35rem; }
+
+    .btn { display: inline-block; text-align: center; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: .9rem 1.6rem; border-radius: 2px; border: none; cursor: pointer; transition: background .2s, transform .15s; }
+    .btn-shop { background: var(--orange); color: #0d0d0d; }
+    .btn-shop:hover { background: var(--orange-dim); transform: translateY(-1px); }
+    .btn-full { width: 100%; margin-top: .4rem; }
+
+    /* ERGEBNIS */
+    .result { position: sticky; top: 84px; scroll-margin-top: 84px; }
+    .result::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--orange); }
+    .kcal { font-family: var(--bebas); font-size: clamp(3.4rem, 8vw, 4.6rem); line-height: 1; color: var(--orange); letter-spacing: .02em; }
+    .kcal small { font-family: var(--dm); font-size: .85rem; font-weight: 500; color: var(--grey); letter-spacing: 0; margin-left: .3rem; }
+    .result[data-empty] .kcal { color: rgba(232,101,10,.3); }
+    .note { font-size: .88rem; color: var(--white); margin-top: .4rem; }
+    .missing { font-size: .8rem; color: var(--grey); margin-top: .4rem; }
+    .result[data-empty] .note, .result:not([data-empty]) .missing { display: none; }
+    .warning { margin-top: 1rem; font-size: .8rem; line-height: 1.5; color: #f0c27a; background: rgba(240,194,122,.08); border: 1px solid rgba(240,194,122,.3); border-radius: 2px; padding: .7rem .85rem; }
+    .warning strong { color: #ffd591; }
+    .macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-top: 1.4rem; }
+    .macro { background: var(--bg); border: 1px solid var(--line); border-radius: 2px; padding: .75rem .7rem; }
+    .macro-name { display: flex; align-items: center; gap: .4rem; font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+    .macro-name i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .macro-val { font-family: var(--bebas); font-size: 1.7rem; line-height: 1.1; margin-top: .25rem; }
+    .macro-share { font-size: .74rem; color: var(--grey); }
+    .bar { display: flex; gap: 2px; height: 8px; margin-top: .9rem; border-radius: 2px; overflow: hidden; background: var(--bg); }
+    .bar div { height: 100%; transition: width .4s ease; width: 0; }
+    .details { margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: .9rem; display: grid; gap: .35rem; }
+    .details div { display: flex; justify-content: space-between; font-size: .84rem; color: var(--grey); }
+    .details b { color: var(--white); font-weight: 500; }
+    .disclaimer { font-size: .72rem; color: var(--grey); margin-top: 1rem; line-height: 1.5; }
+
+    /* KFA-DIALOG */
+    dialog { margin: auto; width: min(760px, calc(100vw - 2rem)); max-height: calc(100vh - 3rem); background: var(--bg2); color: var(--white); border: 1px solid var(--border); border-radius: 4px; padding: 1.6rem; }
+    dialog::backdrop { background: rgba(0,0,0,.75); }
+    .dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .4rem; }
+    .dlg-head h2 { font-family: var(--bebas); font-size: 1.6rem; letter-spacing: .04em; }
+    .dlg-close { background: none; border: none; color: var(--grey); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+    .dlg-close:hover { color: var(--orange); }
+    .dlg-text { font-size: .85rem; color: var(--grey); margin-bottom: 1.2rem; }
+    .kfa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+    .kfa-item { background: var(--bg3); border: 1px solid var(--line); border-radius: 4px; padding: 0; overflow: hidden; cursor: pointer; color: var(--white); text-align: left; transition: border-color .2s, transform .15s; }
+    .kfa-item:hover { border-color: var(--orange); transform: translateY(-2px); }
+    .kfa-item[aria-current="true"] { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+    .kfa-img { aspect-ratio: 3/4; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+    .kfa-img img { width: 100%; height: 100%; object-fit: cover; }
+    .kfa-ph { font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); border: 1px dashed var(--line); border-radius: 2px; padding: .4rem .6rem; }
+    .kfa-val { font-family: var(--bebas); font-size: 1.4rem; letter-spacing: .04em; text-align: center; padding: .35rem 0 .4rem; }
+
+    /* RATGEBER */
+    .guide { margin-top: 4rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .guide-head { grid-column: 1 / -1; }
+    .guide-head h2 { font-family: var(--bebas); font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: .02em; line-height: 1; }
+    .guide-head h2 span { color: var(--orange); }
+    .step { background: var(--bg3); border: 1px solid var(--line); border-radius: 4px; padding: 1.4rem 1.5rem; }
+    .step-nr { font-family: var(--bebas); font-size: 2.2rem; line-height: 1; color: rgba(232,101,10,.35); }
+    .step h3 { font-family: var(--bebas); font-size: 1.3rem; letter-spacing: .04em; margin: .2rem 0 .4rem; }
+    .step p { font-size: .87rem; color: var(--grey); }
+
+    .cta { margin-top: 3.5rem; text-align: center; padding: 2.5rem 1rem; border-top: 1px solid var(--border); }
+    .cta h2 { font-family: var(--bebas); font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: .02em; line-height: 1; margin-bottom: .6rem; }
+    .cta h2 span { color: var(--orange); }
+    .cta p { color: var(--grey); font-size: .9rem; margin: 0 auto 1.4rem; max-width: 560px; }
+
+    footer { padding: 2rem 5vw; border-top: 1px solid var(--border); background: #0a0a0a; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { font-size: .72rem; color: var(--grey); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: .72rem; color: var(--grey); transition: color .2s; }
+    .footer-links a:hover { color: var(--orange); }
+
+    @media (max-width: 860px) {
+      .calc { grid-template-columns: 1fr; }
+      .result { position: relative; top: 0; }
+      .guide { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      header { padding-top: 3rem; }
+      .back-link { font-size: .7rem; }
+      .card { padding: 1.4rem 1.1rem; }
+      .row { grid-template-columns: 1fr 1fr; }
+      .row .field:first-child { grid-column: 1 / -1; }
+      .macros { gap: .4rem; }
+      .macro { padding: .65rem .5rem; }
+      .macro-val { font-size: 1.4rem; }
+      .kfa-grid { grid-template-columns: repeat(2, 1fr); }
+      dialog { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">MF<span>.</span>Coaching</a>
+    <a href="index.html" class="back-link">← Zurück zur Website</a>
+  </nav>
+
+  <header>
+    <div class="container">
+      <p class="label">Kostenloses Tool</p>
+      <h1>Kalorien<span>rechner.</span></h1>
+      <p class="intro">Berechne in wenigen Sekunden deinen täglichen Kalorienbedarf und deine Makros – passend zu deinem Ziel: abnehmen, Gewicht halten oder Muskeln aufbauen.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="calc">
+
+        <!-- EINGABE -->
+        <form class="card" id="form" novalidate>
+          <h2 class="card-title">Deine Daten</h2>
+
+          <div class="field">
+            <span class="field-label">Geschlecht</span>
+            <div class="seg" data-seg="gender">
+              <button type="button" data-value="male" aria-pressed="true">Männlich</button>
+              <button type="button" data-value="female" aria-pressed="false">Weiblich</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="age">Alter</label>
+              <div class="unit"><input id="age" data-input="age" inputmode="numeric" autocomplete="off" placeholder="z. B. 25" /><span>Jahre</span></div>
+              <p class="error" id="age-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="weight">Gewicht</label>
+              <div class="unit"><input id="weight" data-input="weight" inputmode="decimal" autocomplete="off" placeholder="z. B. 80" /><span>kg</span></div>
+              <p class="error" id="weight-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="height">Größe</label>
+              <div class="unit"><input id="height" data-input="height" inputmode="decimal" autocomplete="off" placeholder="z. B. 180" /><span>cm</span></div>
+              <p class="error" id="height-error" hidden></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="kfa">Körperfettanteil</label>
+            <div class="kfa-row">
+              <div class="unit"><input id="kfa" data-input="kfa" inputmode="decimal" autocomplete="off" placeholder="z. B. 15" /><span>%</span></div>
+              <button type="button" class="kfa-btn" id="kfa-open">KFA-Beispiele</button>
+            </div>
+            <p class="error" id="kfa-error" hidden></p>
+            <p class="field-help">Unsicher? Die Beispielbilder helfen dir beim Schätzen.</p>
+          </div>
+
+          <div class="field">
+            <label for="activity">Aktivitätslevel</label>
+            <select id="activity">
+              <option value="1.2">Sitzend (wenig oder keine Bewegung)</option>
+              <option value="1.4">Leicht aktiv (1–3 Tage/Woche)</option>
+              <option value="1.6">Mäßig aktiv (3–5 Tage/Woche)</option>
+              <option value="1.8">Aktiv (6–7 Tage/Woche)</option>
+              <option value="2.15">Sehr aktiv (sehr intensive Bewegung)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Was ist dein Ziel?</span>
+            <div class="seg" data-seg="goal">
+              <button type="button" data-value="lose" aria-pressed="false">Abnehmen</button>
+              <button type="button" data-value="maintain" aria-pressed="true">Halten</button>
+              <button type="button" data-value="gain" aria-pressed="false">Zunehmen</button>
+            </div>
+            <div class="rate" data-rate="lose" hidden>
+              <span class="field-label">Abnahme pro Woche</span>
+              <div class="seg" data-seg="rate">
+                <button type="button" data-value="250">−250 g</button>
+                <button type="button" data-value="500">−500 g</button>
+                <button type="button" data-value="1000">−1 kg</button>
+              </div>
+              <p class="rate-hint"></p>
+            </div>
+            <div class="rate" data-rate="gain" hidden>
+              <span class="field-label">Zunahme pro Woche</span>
+              <div class="seg" data-seg="rate">
+                <button type="button" data-value="150">+150 g</button>
+                <button type="button" data-value="300">+300 g</button>
+                <button type="button" data-value="500">+500 g</button>
+              </div>
+              <p class="rate-hint"></p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-shop btn-full">Jetzt berechnen</button>
+        </form>
+
+        <!-- ERGEBNIS -->
+        <div class="card result" id="result" data-empty aria-live="polite">
+          <h2 class="card-title">Dein Kalorienbedarf</h2>
+          <div class="kcal"><span id="out-kcal">0.000</span><small>kcal/Tag</small></div>
+          <p class="note" id="out-note"></p>
+          <p class="missing" id="out-missing"></p>
+          <div class="warning" id="out-warning" hidden></div>
+
+          <div class="macros">
+            <div class="macro"><div class="macro-name"><i style="background:var(--protein)"></i>Protein</div><div class="macro-val" id="out-protein">– g</div><div class="macro-share" id="out-protein-share"></div></div>
+            <div class="macro"><div class="macro-name"><i style="background:var(--carbs)"></i>Kohlenh.</div><div class="macro-val" id="out-carbs">– g</div><div class="macro-share" id="out-carbs-share"></div></div>
+            <div class="macro"><div class="macro-name"><i style="background:var(--fat)"></i>Fett</div><div class="macro-val" id="out-fat">– g</div><div class="macro-share" id="out-fat-share"></div></div>
+          </div>
+          <div class="bar"><div id="bar-protein" style="background:var(--protein)"></div><div id="bar-carbs" style="background:var(--carbs)"></div><div id="bar-fat" style="background:var(--fat)"></div></div>
+
+          <div class="details">
+            <div><span>Grundumsatz</span><b id="out-bmr">–</b></div>
+            <div><span>Gesamtbedarf (ohne Ziel)</span><b id="out-tdee">–</b></div>
+          </div>
+          <p class="disclaimer">Alle Werte sind Richtwerte für gesunde Erwachsene und ersetzen keine ärztliche Beratung. Beobachte dein Gewicht 2–3 Wochen und passe die Kalorien dann an.</p>
+        </div>
+      </div>
+
+      <!-- RATGEBER -->
+      <section class="guide">
+        <div class="guide-head">
+          <p class="label">So rechnet der Rechner</p>
+          <h2>In vier Schritten zu <span>deinem Wert.</span></h2>
+        </div>
+        <div class="step">
+          <div class="step-nr">01</div>
+          <h3>Grundumsatz</h3>
+          <p>Die Energie, die dein Körper in kompletter Ruhe braucht. Berechnet mit der überarbeiteten Harris-Benedict-Formel aus Geschlecht, Alter, Gewicht und Größe.</p>
+        </div>
+        <div class="step">
+          <div class="step-nr">02</div>
+          <h3>Aktivität</h3>
+          <p>Der Grundumsatz wird mit deinem Aktivitätsfaktor (PAL-Wert, 1,2 bis 2,15) multipliziert. Das ergibt deinen Gesamtbedarf, um dein Gewicht zu halten.</p>
+        </div>
+        <div class="step">
+          <div class="step-nr">03</div>
+          <h3>Ziel</h3>
+          <p>Zum Abnehmen wird ein Defizit abgezogen, zum Zunehmen ein Überschuss addiert – je nach gewähltem Tempo pro Woche.</p>
+        </div>
+        <div class="step">
+          <div class="step-nr">04</div>
+          <h3>Makros</h3>
+          <p>Protein: 2 g pro kg fettfreier Masse (dafür wird der Körperfettanteil genutzt). Fett: 0,8 g pro kg Körpergewicht. Der Rest kommt aus Kohlenhydraten.</p>
+        </div>
+      </section>
+
+      <div class="cta">
+        <h2>Ein Rechner liefert den <span>Startwert.</span></h2>
+        <p>Wie du daraus einen Plan machst, der zu deinem Alltag passt und den du auch durchhältst – dabei helfe ich dir im Coaching.</p>
+        <a class="btn btn-shop" href="index.html#kontakt">Coaching anfragen →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- KFA-BEISPIELE -->
+  <dialog id="kfa-dialog" aria-labelledby="kfa-title">
+    <div class="dlg-head">
+      <h2 id="kfa-title">Körperfett-Beispiele</h2>
+      <button type="button" class="dlg-close" id="kfa-close" aria-label="Schließen">×</button>
+    </div>
+    <p class="dlg-text">Tippe auf das Bild, das dir am ähnlichsten ist – der Wert wird automatisch übernommen.</p>
+    <div class="kfa-grid" id="kfa-grid"></div>
+  </dialog>
+
+  <footer>
+    <p class="footer-copy">© 2026 Marvin Freitag · Kiel · Alle Rechte vorbehalten</p>
+    <div class="footer-links">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="agb.html">AGB</a>
+    </div>
+  </footer>
+
+  <script>
+    // ═══════════════════════════════════════════════════════════════
+    // KALORIENRECHNER – alles wird nur im Browser berechnet, nichts gesendet.
+    // KFA-Beispielbilder: Ordner "kalorienrechner", Dateinamen z. B.
+    //   kfa-m-5.jpg, kfa-m-6-5.jpg, kfa-m-11.jpg …  (männlich)
+    //   kfa-w-11.jpg, kfa-w-15.jpg …                (weiblich)
+    // Fehlt ein Bild, wird ein Platzhalter angezeigt.
+    // ═══════════════════════════════════════════════════════════════
+    const KFA_STUFEN = {
+      male:   [5, 6.5, 11, 15, 20, 25, 30, 35, 40],
+      female: [11, 15, 20, 25, 30, 35, 40, 45, 50],
+    };
+    const TEMPO_STANDARD = { lose: 500, maintain: 0, gain: 300 };
+    const GRENZEN = { age: [1, 99], weight: [30, 500], height: [50, 250], kfa: [3, 70] };
+    const NAMEN = { age: 'Alter', weight: 'Gewicht', height: 'Größe', kfa: 'Körperfettanteil' };
+    const EINHEIT = { age: 'Jahre', weight: 'kg', height: 'cm', kfa: '%' };
+    const LEER = { age: 'Bitte Alter eingeben.', weight: 'Bitte Gewicht eingeben.', height: 'Bitte Größe eingeben.', kfa: 'Bitte Körperfettanteil eingeben – die Beispiele helfen beim Schätzen.' };
+
+    function berechnen({ gender, age, weight, height, kfa, activity, goal, rate }) {
+      // Grundumsatz: Harris-Benedict, überarbeitet (Roza & Shizgal 1984)
+      const bmr = gender === 'male'
+        ? 88.362 + 13.397 * weight + 4.799 * height - 5.677 * age
+        : 447.593 + 9.247 * weight + 3.098 * height - 4.330 * age;
+      const tdee = bmr * activity;
+      let kcal = tdee + (goal === 'lose' ? -rate : goal === 'gain' ? rate : 0);
+
+      // Protein: 2 g pro kg "fettfreier" Masse (ab 10 % KFA wird der Anteil darüber abgezogen)
+      const lean = kfa > 10 ? weight * (1 - (kfa / 100 - 0.1)) : weight;
+      const protein = 2 * lean;
+      let fat = 0.8 * weight;
+      let carbs = (kcal - protein * 4 - fat * 9) / 4;
+      let aggressiv = false, khNull = false, empfohlen = null;
+
+      if (carbs < weight * 1) {               // zu wenig Kohlenhydrate → Fett auf 0,7 g/kg senken
+        fat = 0.7 * weight;
+        carbs = (kcal - protein * 4 - fat * 9) / 4;
+        if (carbs < weight * 0.5) {
+          aggressiv = true;
+          if (carbs < 0) { carbs = 0; kcal = protein * 4 + fat * 9; khNull = true; }
+        }
+      }
+      if (goal === 'lose' && rate > weight * 10) empfohlen = Math.round(weight * 7);
+
+      return {
+        kcal: Math.round(kcal), bmr: Math.round(bmr), tdee: Math.round(tdee),
+        protein: +protein.toFixed(1), carbs: +Math.max(0, carbs).toFixed(1), fat: +fat.toFixed(1),
+        aggressiv, khNull, empfohlen,
+      };
+    }
+
+    // ── Hilfsfunktionen ──
+    const fmt = (n, d = 1) => n.toLocaleString('de-DE', { maximumFractionDigits: d });
+    const lesen = raw => {
+      const s = String(raw).replace(/\s+/g, '').replace(',', '.');
+      if (s === '') return null;
+      return /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+    };
+    const $ = id => document.getElementById(id);
+
+    const felder = {};
+    document.querySelectorAll('[data-input]').forEach(el => felder[el.dataset.input] = el);
+    const status = { gender: 'male', goal: 'maintain', rate: 0 };
+
+    function feldStatus(key) {
+      const v = lesen(felder[key].value);
+      if (v === null) return { wert: null, s: 'leer' };
+      const [min, max] = GRENZEN[key];
+      return (Number.isNaN(v) || v < min || v > max) ? { wert: v, s: 'falsch' } : { wert: v, s: 'ok' };
+    }
+    function fehlerZeigen(key, zeigen) {
+      const st = feldStatus(key);
+      let msg = '';
+      if (zeigen && st.s === 'leer') msg = LEER[key];
+      if (zeigen && st.s === 'falsch') { const [min, max] = GRENZEN[key]; msg = `Bitte ${fmt(min)}–${fmt(max)} ${EINHEIT[key]} eingeben.`; }
+      felder[key].setAttribute('aria-invalid', msg ? 'true' : 'false');
+      const err = $(`${key}-error`);
+      err.textContent = msg; err.hidden = !msg;
+      return !msg;
+    }
+    const gedrueckt = (seg, wert) => seg.querySelectorAll('[data-value]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === wert)));
+
+    function tempoAnzeigen() {
+      document.querySelectorAll('[data-rate]').forEach(g => {
+        const aktiv = g.dataset.rate === status.goal;
+        g.hidden = !aktiv;
+        if (!aktiv) return;
+        gedrueckt(g.querySelector('[data-seg]'), String(status.rate));
+        g.querySelector('.rate-hint').textContent = status.goal === 'lose'
+          ? `Entspricht einem Defizit von ${fmt(status.rate)} kcal pro Tag.`
+          : `Entspricht einem Überschuss von ${fmt(status.rate)} kcal pro Tag.`;
+      });
+    }
+
+    function anzeigen() {
+      const werte = {}, offen = [], falsch = [];
+      Object.keys(felder).forEach(k => {
+        const st = feldStatus(k);
+        werte[k] = st.wert;
+        if (st.s === 'leer') offen.push(NAMEN[k]);
+        if (st.s === 'falsch') falsch.push(NAMEN[k]);
+      });
+      const result = $('result');
+      if (offen.length || falsch.length) {
+        result.setAttribute('data-empty', '');
+        const teile = [];
+        if (offen.length) teile.push(`Noch offen: ${offen.join(', ')}`);
+        if (falsch.length) teile.push(`Bitte prüfen: ${falsch.join(', ')}`);
+        $('out-missing').textContent = teile.join(' · ');
+        $('out-kcal').textContent = '0.000';
+        ['protein', 'carbs', 'fat'].forEach(m => { $(`out-${m}`).textContent = '– g'; $(`out-${m}-share`).textContent = ''; $(`bar-${m}`).style.width = '0'; });
+        $('out-bmr').textContent = '–'; $('out-tdee').textContent = '–';
+        $('out-warning').hidden = true;
+        return null;
+      }
+
+      const r = berechnen({ gender: status.gender, ...werte, activity: parseFloat($('activity').value), goal: status.goal, rate: status.rate });
+      $('out-kcal').textContent = fmt(r.kcal, 0);
+      $('out-note').textContent = status.goal === 'lose' ? 'Empfohlene Kalorienzufuhr pro Tag zum Abnehmen.'
+        : status.goal === 'gain' ? 'Empfohlene Kalorienzufuhr pro Tag für Zunahme und Muskelaufbau.'
+        : 'Empfohlene Kalorienzufuhr pro Tag, um dein Gewicht zu halten.';
+      $('out-bmr').textContent = `${fmt(r.bmr, 0)} kcal`;
+      $('out-tdee').textContent = `${fmt(r.tdee, 0)} kcal`;
+
+      const kcalAnteil = { protein: r.protein * 4, carbs: r.carbs * 4, fat: r.fat * 9 };
+      const summe = kcalAnteil.protein + kcalAnteil.carbs + kcalAnteil.fat || 1;
+      ['protein', 'carbs', 'fat'].forEach(m => {
+        const anteil = kcalAnteil[m] / summe * 100;
+        $(`out-${m}`).textContent = `${fmt(r[m])} g`;
+        $(`out-${m}-share`).textContent = `${Math.round(anteil)} % der kcal`;
+        $(`bar-${m}`).style.width = `calc(${anteil}% - 2px)`;
+      });
+
+      const warn = $('out-warning');
+      warn.innerHTML = '';
+      if (r.aggressiv) {
+        const b = document.createElement('strong');
+        b.textContent = 'Defizit zu aggressiv!';
+        warn.append(b, ' Empfehlung: max. 0,5–0,7 kg pro Woche, damit du möglichst viel Muskulatur erhältst.');
+        if (r.khNull) warn.append(' Die Kohlenhydrate mussten auf 0 g gesetzt werden – nicht empfehlenswert!');
+      }
+      if (r.empfohlen !== null) warn.append(`${r.aggressiv ? ' ' : ''}Empfohlenes Defizit für Muskelerhalt: ${fmt(r.empfohlen, 0)} kcal/Tag (ca. 0,7 kg/Woche).`);
+      warn.hidden = !warn.textContent;
+
+      result.removeAttribute('data-empty');
+      return r;
+    }
+
+    // ── Ereignisse ──
+    document.querySelectorAll('[data-seg]').forEach(seg => seg.addEventListener('click', e => {
+      const btn = e.target.closest('[data-value]');
+      if (!btn) return;
+      const art = seg.dataset.seg, wert = btn.dataset.value;
+      if (art === 'gender') { status.gender = wert; gedrueckt(seg, wert); kfaGridBauen(); }
+      if (art === 'goal') { status.goal = wert; status.rate = TEMPO_STANDARD[wert]; gedrueckt(seg, wert); tempoAnzeigen(); }
+      if (art === 'rate') { status.rate = Number(wert); tempoAnzeigen(); }
+      anzeigen();
+    }));
+    Object.entries(felder).forEach(([key, input]) => {
+      input.addEventListener('input', () => {
+        if (input.getAttribute('aria-invalid') === 'true' && feldStatus(key).s === 'ok') fehlerZeigen(key, false);
+        anzeigen();
+      });
+      input.addEventListener('blur', () => fehlerZeigen(key, feldStatus(key).s === 'falsch'));
+    });
+    $('activity').addEventListener('change', anzeigen);
+    $('form').addEventListener('submit', e => {
+      e.preventDefault();
+      let erstesFalsches = null;
+      Object.keys(felder).forEach(k => { if (!fehlerZeigen(k, true) && !erstesFalsches) erstesFalsches = felder[k]; });
+      if (erstesFalsches) { erstesFalsches.focus(); return; }
+      anzeigen();
+      $('result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    // ── KFA-Beispiele ──
+    const dialog = $('kfa-dialog');
+    function kfaGridBauen() {
+      const kuerzel = status.gender === 'male' ? 'm' : 'w';
+      const aktuell = lesen(felder.kfa.value);
+      $('kfa-grid').innerHTML = KFA_STUFEN[status.gender].map(v => `
+        <button type="button" class="kfa-item" data-kfa="${v}" aria-current="${aktuell === v}">
+          <div class="kfa-img"><img src="kalorienrechner/kfa-${kuerzel}-${String(v).replace('.', '-')}.jpg" alt="Beispiel: ca. ${fmt(v)} % Körperfett" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'kfa-ph',textContent:'Bild folgt'}))" /></div>
+          <div class="kfa-val">${fmt(v)} %</div>
+        </button>`).join('');
+    }
+    $('kfa-open').addEventListener('click', () => { kfaGridBauen(); dialog.showModal(); });
+    $('kfa-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) return dialog.close();
+      const item = e.target.closest('[data-kfa]');
+      if (!item) return;
+      felder.kfa.value = fmt(Number(item.dataset.kfa));
+      fehlerZeigen('kfa', false);
+      dialog.close();
+      anzeigen();
+    });
+
+    tempoAnzeigen();
+    anzeigen();
+  </script>
+</body>
+</html>

@@ -44,12 +44,12 @@
     }
     .nav-logo { font-family: var(--bebas); font-size: 1.45rem; letter-spacing: .08em; }
     .nav-logo span { color: var(--orange); }
-    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
-    .nav-links a { font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); transition: color .2s; }
+    .nav-links { display: flex; gap: 1.3rem; list-style: none; }
+    .nav-links a { font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); transition: color .2s; }
     .nav-links a:hover { color: var(--orange); }
     .nav-links a, .nav-cta { white-space: nowrap; }
-    /* Mit "Neu: Produktranking" ist die Navigation breiter → Burger-Menü schon unter 1180px */
-    @media (max-width: 1340px) { .nav-links, .nav-cta { display: none; } .burger { display: flex; } }
+    /* Viele Reiter → Burger-Menü schon bei mittlerer Bildschirmbreite */
+    @media (max-width: 1360px) { .nav-links, .nav-cta { display: none; } .burger { display: flex; } }
     .nav-links .nav-new, .mobile-menu .nav-new { font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0d0d0d; background: var(--orange); padding: .18rem .5rem; border-radius: 2px; white-space: nowrap; transition: background .2s; }
     .nav-links .nav-new, .mobile-menu .nav-new { margin-left: .35rem; vertical-align: middle; }
     .nav-cta { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: var(--orange); color: #0d0d0d; padding: .45rem 1.1rem; border-radius: 2px; transition: background .2s, transform .15s; }
@@ -276,8 +276,8 @@
       <li><a href="#angebote">Leistungen</a></li>
       <li><a href="#resultat">Resultate</a></li>
       <li><a href="wettkampf.html">1. Wettkampfsaison</a></li>
-      <li><a href="#partner">GIGAS</a></li>
-      <li><a href="ranking.html">Produktranking <span class="nav-new">Neu</span></a></li>
+      <li><a href="ranking.html">GIGAS (Produktranking)</a></li>
+      <li><a href="kalorienrechner.html">Kalorienrechner</a></li>
       <li><a href="#wissen">Wissen</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -291,8 +291,8 @@
     <a href="#angebote" onclick="closeMenu()">Leistungen</a>
     <a href="#resultat" onclick="closeMenu()">Resultate</a>
     <a href="wettkampf.html" onclick="closeMenu()">1. Wettkampfsaison</a>
-    <a href="#partner" onclick="closeMenu()">GIGAS Nutrition</a>
-    <a href="ranking.html" onclick="closeMenu()">Produktranking <span class="nav-new">Neu</span></a>
+    <a href="ranking.html" onclick="closeMenu()">GIGAS (Produktranking)</a>
+    <a href="kalorienrechner.html" onclick="closeMenu()">Kalorienrechner</a>
     <a href="#wissen" onclick="closeMenu()">Wissen</a>
     <a href="#faq" onclick="closeMenu()">FAQ</a>
     <a href="#kontakt" onclick="closeMenu()" style="color:var(--orange)">Jetzt anfragen →</a>
