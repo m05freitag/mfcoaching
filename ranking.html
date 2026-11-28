@@ -65,11 +65,14 @@
     .product { display: grid; grid-template-columns: 70px 1fr 210px; gap: 1.8rem; align-items: center; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.6rem 1.8rem; position: relative; overflow: hidden; transition: border-color .25s, transform .2s; }
     .product:hover { border-color: var(--orange); transform: translateY(-2px); }
     .product.top { border-color: var(--orange); }
-    .product.top::before { content: 'TESTSIEGER'; position: absolute; top: 0; right: 0; font-size: .6rem; font-weight: 700; letter-spacing: .18em; background: var(--orange); color: #0d0d0d; padding: .3rem .7rem; border-bottom-left-radius: 3px; }
+    .product.top::before { content: 'TESTSIEGER'; position: absolute; top: 0; right: 0; font-size: .5rem; font-weight: 700; letter-spacing: .14em; background: var(--orange); color: #0d0d0d; padding: .18rem .5rem; border-bottom-left-radius: 3px; }
     .rank { font-family: var(--bebas); font-size: 3.6rem; line-height: 1; color: rgba(232,101,10,.35); text-align: center; }
-    .product.top .rank { color: var(--orange); }
+    .rank.r1 { color: #E2B93B; } /* Gold */
+    .rank.r2 { color: #C9CDD2; } /* Silber */
+    .rank.r3 { color: #CD7F32; } /* Bronze */
     .product.noside { grid-template-columns: 70px 1fr; }
     .pmain { display: flex; align-items: center; gap: 1.4rem; min-width: 0; }
+    .pmain > div:last-child { min-width: 0; hyphens: auto; overflow-wrap: break-word; }
     .thumbs { display: flex; flex-shrink: 0; }
     .thumbs img, .thumb-ph { width: 96px; height: 96px; object-fit: contain; border-radius: 4px; background: radial-gradient(circle, rgba(240,237,232,.06) 0%, transparent 70%); }
     .thumbs.multi img { width: 80px; height: 80px; }
@@ -517,7 +520,7 @@
           }
           return `
         <article class="product${i === 0 ? ' top' : ''}${side ? '' : ' noside'}">
-          <div class="rank">#${i + 1}</div>
+          <div class="rank${i < 3 ? ' r' + (i + 1) : ''}">#${i + 1}</div>
           <div class="pmain">
             <div class="thumbs${e.items.length > 1 ? ' multi' : ''}">${e.items.map(thumb).join('')}</div>
             <div>
