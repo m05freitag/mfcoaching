@@ -44,9 +44,14 @@
     }
     .nav-logo { font-family: var(--bebas); font-size: 1.45rem; letter-spacing: .08em; }
     .nav-logo span { color: var(--orange); }
-    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; }
     .nav-links a { font-size: .78rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); transition: color .2s; }
     .nav-links a:hover { color: var(--orange); }
+    .nav-links a, .nav-cta { white-space: nowrap; }
+    /* Mit "Neu: Produktranking" ist die Navigation breiter → Burger-Menü schon unter 1180px */
+    @media (max-width: 1340px) { .nav-links, .nav-cta { display: none; } .burger { display: flex; } }
+    .nav-links .nav-new, .mobile-menu .nav-new { font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0d0d0d; background: var(--orange); padding: .18rem .5rem; border-radius: 2px; white-space: nowrap; transition: background .2s; }
+    .nav-links .nav-new, .mobile-menu .nav-new { margin-left: .35rem; vertical-align: middle; }
     .nav-cta { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: var(--orange); color: #0d0d0d; padding: .45rem 1.1rem; border-radius: 2px; transition: background .2s, transform .15s; }
     .nav-cta:hover { background: var(--orange-dim); transform: translateY(-1px); }
     .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
@@ -134,7 +139,7 @@
 
     /* MEINE TRANSFORMATION */
     #transformation { background: var(--bg2); }
-    .transformation-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 3rem; }
+    .transformation-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2rem; margin-top: 3rem; }
     .transformation-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); transition: border-color .25s, transform .2s; }
     .transformation-img:hover { border-color: var(--orange); transform: scale(1.02); }
 
@@ -270,7 +275,9 @@
       <li><a href="#ueber-mich">Über mich</a></li>
       <li><a href="#angebote">Leistungen</a></li>
       <li><a href="#resultat">Resultate</a></li>
+      <li><a href="wettkampf.html">1. Wettkampfsaison</a></li>
       <li><a href="#partner">GIGAS</a></li>
+      <li><a href="ranking.html">Produktranking <span class="nav-new">Neu</span></a></li>
       <li><a href="#wissen">Wissen</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -283,7 +290,9 @@
     <a href="#ueber-mich" onclick="closeMenu()">Über mich</a>
     <a href="#angebote" onclick="closeMenu()">Leistungen</a>
     <a href="#resultat" onclick="closeMenu()">Resultate</a>
+    <a href="wettkampf.html" onclick="closeMenu()">1. Wettkampfsaison</a>
     <a href="#partner" onclick="closeMenu()">GIGAS Nutrition</a>
+    <a href="ranking.html" onclick="closeMenu()">Produktranking <span class="nav-new">Neu</span></a>
     <a href="#wissen" onclick="closeMenu()">Wissen</a>
     <a href="#faq" onclick="closeMenu()">FAQ</a>
     <a href="#kontakt" onclick="closeMenu()" style="color:var(--orange)">Jetzt anfragen →</a>
@@ -337,7 +346,7 @@
       <div class="stats-row">
         <div class="stat-item"><div class="stat-num">7+</div><div class="stat-label">Jahre Training</div></div>
         <div class="stats-divider"></div>
-        <div class="stat-item"><div class="stat-num">1+</div><div class="stat-label">Jahr Coaching-Erfahrung</div></div>
+        <div class="stat-item"><div class="stat-num">2+</div><div class="stat-label">Jahre Coaching-Erfahrung</div></div>
         <div class="stats-divider"></div>
         <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Prinzipienbasiertes Training</div></div>
         <div class="stats-divider"></div>
@@ -361,7 +370,8 @@
         <div>
           <p class="label reveal">Über mich</p>
           <h2 class="section-headline reveal reveal-d1">Moin, ich bin <span>Marvin!</span></h2>
-          <p class="about-text reveal reveal-d2">Ich trainiere seit über sieben Jahren im Bereich Fitness und Bodybuilding und beschäftige mich intensiv mit Training und Ernährung. Seit rund einem Jahr coache ich Athletinnen und Athleten auf ihrem Weg zu ihrem persönlichen Traumkörper.</p>
+          <p class="about-text reveal reveal-d2">Ich trainiere seit über sieben Jahren im Bereich Fitness und Bodybuilding und beschäftige mich intensiv mit Training und Ernährung. Seit über zwei Jahren coache ich Athletinnen und Athleten auf ihrem Weg zu ihrem persönlichen Traumkörper.</p>
+          <p class="about-text reveal reveal-d2">Schon seit 2020 helfe ich nebenbei Freunden und kostenlos Leuten auf Instagram – und lade seitdem auch Videos zu diesen Themen auf YouTube hoch.</p>
           <p class="about-text reveal reveal-d2">Als Fitness- und Biomechanik-Coach aus Kiel baue ich jeden Plan auf einem echten wissenschaftlichen Fundament auf. Kein Hype, keine Trends — nur Prinzipien, die funktionieren.</p>
           <div class="about-principles reveal reveal-d3">
             <div class="principle"><div class="principle-dot"></div><span>Praxis & Theorie — immer kombiniert, nie getrennt</span></div>
@@ -479,6 +489,13 @@
           <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(13,13,13,.9),transparent);padding:1rem .8rem .6rem;border-radius:0 0 4px 4px;">
             <div style="font-family:var(--bebas);font-size:1rem;letter-spacing:.06em;color:var(--white);">August <span style="color:var(--orange);">2026</span></div>
             <div style="font-size:.75rem;color:var(--grey);">93 kg</div>
+          </div>
+        </div>
+        <div style="position:relative;">
+          <img class="transformation-img reveal reveal-d3" src="transformation5.jpg" alt="Marvin Freitag Transformation November 2026" loading="lazy" />
+          <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(13,13,13,.9),transparent);padding:1rem .8rem .6rem;border-radius:0 0 4px 4px;">
+            <div style="font-family:var(--bebas);font-size:1rem;letter-spacing:.06em;color:var(--white);">November <span style="color:var(--orange);">2026</span></div>
+            <div style="font-size:.75rem;color:var(--grey);">85 kg</div>
           </div>
         </div>
       </div>
@@ -681,7 +698,9 @@
               <label for="field-interest">Interesse</label>
               <select id="field-interest" name="interest" required>
                 <option value="">— bitte auswählen —</option>
+                <option>Personal Training (Kiel)</option>
                 <option>Online 1:1 Coaching</option>
+                <option>Wettkampfcoaching</option>
                 <option>Trainingsplanung</option>
                 <option>Ernährungsplanung</option>
                 <option>Blutbildanalyse</option>
@@ -786,6 +805,14 @@
     const mobileMenu = document.getElementById('mobile-menu');
     burger.addEventListener('click', () => { burger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
     function closeMenu() { burger.classList.remove('open'); mobileMenu.classList.remove('open'); }
+
+    // Formular-Vorauswahl über Link, z. B. index.html?interesse=wettkampfcoaching#kontakt
+    const vorauswahl = new URLSearchParams(location.search).get('interesse');
+    if (vorauswahl) {
+      const auswahl = document.getElementById('field-interest');
+      const option = [...auswahl.options].find(o => o.value && o.text.toLowerCase().startsWith(vorauswahl.toLowerCase()));
+      if (option) auswahl.value = option.value;
+    }
 
     // Scroll Reveal
     const reveals = document.querySelectorAll('.reveal');
