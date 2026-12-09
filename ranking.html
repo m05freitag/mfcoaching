@@ -304,6 +304,9 @@
         } },
       { id: 'eaa',        name: 'EAA',        verwendungen: ['wasser'],
         uebersicht: 'offen' },   // nur "Noch nicht getestet" anzeigen (alle getesteten stehen schon im Ranking)
+      { id: 'tastypowder', name: 'Tasty Powder', verwendungen: ['porridge'],
+        standardTyp: 'Flavor Powder', uebersicht: 'offen',
+        intro: 'Ich nutze das Tasty Powder ergänzend im Porridge – da ist bei mir so wenig Whey drin, dass mir der Geschmack sonst oft nicht ausreicht. Selten auch im Quark.' },
     ];
 
     // Sorten: alle getesteten Sorten je Kategorie.
@@ -392,6 +395,20 @@
         'berserk-sour-worms':  { name: 'Sour Worms', produkt: 'Berserk EAA', marke: 'GodsRage', getestet: false, bild: 'produkte/berserk-sour-worms.webp', shop: 'https://gigasnutrition.com/products/berserker-eaa-gods-rage?variant=54580164886913' },
         'berserk-white-beast': { name: 'White Beast', produkt: 'Berserk EAA', marke: 'GodsRage', getestet: false, bild: 'produkte/berserk-white-beast.webp', shop: 'https://gigasnutrition.com/products/berserker-eaa-gods-rage?variant=55488496501121' },
       },
+      tastypowder: {
+        'tp-haselnuss': { name: 'Haselnuss Milchcreme', bild: 'produkte/tp-haselnuss.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=56420824940929' },
+        'tp-butterkeks': { name: 'Goldener Butterkeks', bild: 'produkte/tp-butterkeks.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=55641579716993' },
+        'tp-milchreis': { name: 'Milchreis Zimt Zauber', bild: 'produkte/tp-milchreis.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=55641509691777' },
+        'tp-strawberry': { name: 'Strawberry Cheesecake Bliss', bild: 'produkte/tp-strawberry.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=55641594397057' },
+        // Noch nicht getestet
+        'tp-american-brownie': { name: 'American Brownie', getestet: false, bild: 'produkte/tp-american-brownie.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=55641349685633' },
+        'tp-cinnamon-cereals': { name: 'Cinnamon Cereals', getestet: false, bild: 'produkte/tp-cinnamon-cereals.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=55641592693121' },
+        'tp-dark-cookie': { name: 'Dark Cookie Crumble', getestet: false, bild: 'produkte/tp-dark-cookie.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=56420831330689' },
+        'tp-pistazie': { name: 'Pistazien Weiße Schokolade Fantasie', getestet: false, bild: 'produkte/tp-pistazie.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=56420862853505' },
+        'tp-vanilla': { name: 'Pure Vanilla Dream', getestet: false, bild: 'produkte/tp-vanilla.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=55641449202049' },
+        'tp-weisse-mandel': { name: 'Weiße Mandel Kokosnuss', getestet: false, bild: 'produkte/tp-weisse-mandel.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=56420853219713' },
+        'tp-white-choc': { name: 'Weiße Schokolade Creme', getestet: false, bild: 'produkte/tp-white-choc.webp', shop: 'https://gigasnutrition.com/products/tasty-powder-flavor-powder-250g?variant=56420841062785' },
+      },
     };
 
     // Ranglisten: Reihenfolge = Platzierung. Mehrere Sorten in einem Eintrag = geteilter Platz.
@@ -430,6 +447,14 @@
           { sorten: ['eaa-peach'],           text: 'Das leckerste Pfirsich-EAA, das es gibt – fast 1:1 wie der Eistee.' },
           { sorten: ['eaa-lemon'],           text: 'Das leckerste Zitronen-EAA, das es gibt – fast 1:1 wie der Eistee.' },
           { sorten: ['eaa-waldmeister'],     text: 'Überhaupt nicht mein Geschmack – Waldmeister-Fans aus der Community sind aber sehr begeistert.' },
+        ],
+      },
+      tastypowder: {
+        porridge: [
+          { sorten: ['tp-haselnuss'],   text: 'Cremige Haselnussnote, etwas wie Monte. Passt perfekt ins Porridge.' },
+          { sorten: ['tp-butterkeks'],  text: 'Schmeckt wie klassische Butterkekse. Das Highlight sind die kleinen Butterkeks-Stückchen.' },
+          { sorten: ['tp-milchreis'],   text: 'Zimt-Allrounder, wie Milchreis mit Zimt und Zucker.' },
+          { sorten: ['tp-strawberry'],  text: 'Fruchtige Erdbeere, die mich an Fruchtzwerge erinnert.' },
         ],
       },
     };
