@@ -138,6 +138,8 @@
     .result-label span { color: var(--orange); }
     /* Klienten-Ergebnisse: Vorher-Nachher + Gewichtsverlauf */
     .case { margin-top: 6rem; padding-top: 5rem; border-top: 1px solid var(--border); }
+    .results-intro + .case { margin-top: 2.5rem; padding-top: 0; border-top: 0; }
+    .results-more { margin-top: 3rem; text-align: center; }
     .case-head { font-family: var(--bebas); font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1; letter-spacing: .02em; margin-bottom: 1rem; }
     .case-head span { color: var(--orange); }
     .case-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1.6rem; }
@@ -459,35 +461,10 @@
   <!-- RESULTAT -->
   <section id="resultat">
     <div class="container">
-      <div class="results-grid">
-        <div>
-          <p class="label reveal">Klienten-Ergebnis</p>
-          <h2 class="section-headline reveal reveal-d1">Echte <span>Transformation.</span><br>Echte Menschen.</h2>
-          <p class="about-text reveal reveal-d2">Ein Klient, den ich seit August 2025 begleite. Große Veränderungen im Leben und trotzdem alles ausbalanciert. Das Ergebnis spricht für sich.</p>
-          <div class="case-stats reveal reveal-d2">
-            <div class="case-stat"><b>−6 kg</b><small>Aug–Dez 2025</small></div>
-          </div>
-          <a class="btn-primary reveal reveal-d2" href="https://www.instagram.com/marvin_freitag/" target="_blank" style="margin-top:2rem">Mehr auf Instagram</a>
-        </div>
-        <div class="result-images reveal reveal-d1">
-          <div class="result-item">
-            <img class="result-img" src="klient-2025-08.jpg" alt="Klient von hinten, August 2025, 108 kg" loading="lazy" />
-            <div class="result-label">August <span>2025</span><span class="kg">108 kg</span></div>
-          </div>
-          <div class="result-item">
-            <img class="result-img" src="klient-2025-12.jpg" alt="Klient von hinten, Dezember 2025, 102 kg" loading="lazy" />
-            <div class="result-label">Dezember <span>2025</span><span class="kg">102 kg</span></div>
-          </div>
-        </div>
+      <div class="results-intro">
+        <p class="label reveal">Klienten-Ergebnisse</p>
+        <h2 class="section-headline reveal reveal-d1">Echte <span>Transformation.</span><br>Echte Menschen.</h2>
       </div>
-      <figure class="weight-chart reveal">
-        <figcaption>
-          <div class="weight-chart-title">Gewichtsverlauf</div>
-          <div class="weight-chart-sub">Wochenschnitt in kg, August bis Dezember 2025</div>
-        </figcaption>
-        <svg id="wc-svg-1" viewBox="0 0 900 300" role="img" aria-label="Gewichtsverlauf des Klienten: von 107,4 kg im August 2025 auf 102,6 kg im Dezember 2025."></svg>
-        <div class="wc-tip" id="wc-tip-1"></div>
-      </figure>
 
       <!-- KLIENT DANIEL: Bilder als daniel-2026-08.jpg / daniel-2026-11.jpg in den Hauptordner legen -->
       <div class="case">
@@ -520,6 +497,41 @@
           <svg id="wc-svg-3" viewBox="0 0 900 300" role="img" aria-label="Gewichtsverlauf von Daniel: von 99,3 kg Anfang August 2026 auf 93,1 kg Ende November 2026."></svg>
           <div class="wc-tip" id="wc-tip-3"></div>
         </figure>
+      </div>
+
+      <!-- KLIENT (ANONYM, NAME NICHT NENNEN) -->
+      <div class="case">
+        <div class="results-grid">
+          <div>
+            <p class="label reveal">Klienten-Ergebnis</p>
+            <p class="about-text reveal reveal-d2">Ein Klient, den ich seit August 2025 begleite. Große Veränderungen im Leben und trotzdem alles ausbalanciert. Das Ergebnis spricht für sich.</p>
+            <div class="case-stats reveal reveal-d2">
+              <div class="case-stat"><b>−6 kg</b><small>Aug–Dez 2025</small></div>
+            </div>
+          </div>
+          <div class="result-images reveal reveal-d1">
+            <div class="result-item">
+              <img class="result-img" src="klient-2025-08.jpg" alt="Klient von hinten, August 2025, 108 kg" loading="lazy" />
+              <div class="result-label">August <span>2025</span><span class="kg">108 kg</span></div>
+            </div>
+            <div class="result-item">
+              <img class="result-img" src="klient-2025-12.jpg" alt="Klient von hinten, Dezember 2025, 102 kg" loading="lazy" />
+              <div class="result-label">Dezember <span>2025</span><span class="kg">102 kg</span></div>
+            </div>
+          </div>
+        </div>
+        <figure class="weight-chart reveal">
+          <figcaption>
+            <div class="weight-chart-title">Gewichtsverlauf</div>
+            <div class="weight-chart-sub">Wochenschnitt in kg, August bis Dezember 2025</div>
+          </figcaption>
+          <svg id="wc-svg-1" viewBox="0 0 900 300" role="img" aria-label="Gewichtsverlauf des Klienten: von 107,4 kg im August 2025 auf 102,6 kg im Dezember 2025."></svg>
+          <div class="wc-tip" id="wc-tip-1"></div>
+        </figure>
+      </div>
+
+      <div class="results-more reveal">
+        <a class="btn-primary" href="https://www.instagram.com/marvin_freitag/" target="_blank">Mehr auf Instagram</a>
       </div>
     </div>
   </section>
