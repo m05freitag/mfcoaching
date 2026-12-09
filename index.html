@@ -136,6 +136,24 @@
     .result-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); }
     .result-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(13,13,13,.9), transparent); padding: 1rem .8rem .6rem; font-family: var(--bebas); font-size: 1rem; letter-spacing: .06em; color: var(--white); border-radius: 0 0 4px 4px; }
     .result-label span { color: var(--orange); }
+    /* Klienten-Ergebnisse: Vorher-Nachher + Gewichtsverlauf */
+    .case { margin-top: 6rem; padding-top: 5rem; border-top: 1px solid var(--border); }
+    .case-head { font-family: var(--bebas); font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1; letter-spacing: .02em; margin-bottom: 1rem; }
+    .case-head span { color: var(--orange); }
+    .case-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1.6rem; }
+    .case-stat b { display: block; font-family: var(--bebas); font-size: 2.2rem; line-height: 1; color: var(--white); letter-spacing: .02em; }
+    .case-stat small { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+    .case .results-grid { grid-template-columns: 1fr 1.35fr; gap: 3.5rem; }
+    .result-images.three { grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+    .result-item .kg { display: block; font-family: var(--dm); font-size: .75rem; letter-spacing: 0; color: var(--grey); margin-top: .1rem; }
+    .result-ph { width: 100%; aspect-ratio: 3/4; border-radius: 4px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: .65rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); background: var(--bg3); }
+    .weight-chart { margin-top: 3rem; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.4rem 1.4rem 1rem; position: relative; }
+    .weight-chart-title { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); }
+    .weight-chart-sub { font-size: .8rem; color: var(--grey); margin: .2rem 0 .8rem; }
+    .weight-chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+    .wc-tip { position: absolute; pointer-events: none; background: #0d0d0d; border: 1px solid var(--border); border-radius: 3px; padding: .35rem .6rem; font-size: .75rem; color: var(--white); white-space: nowrap; transform: translate(-50%, -110%); opacity: 0; transition: opacity .15s; }
+    .wc-tip b { font-weight: 700; }
+    .wc-tip span { color: var(--grey); }
 
     /* MEINE TRANSFORMATION */
     #transformation { background: var(--bg2); }
@@ -253,6 +271,8 @@
       .testi-grid { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
       .results-grid { grid-template-columns: 1fr; }
+      .case { margin-top: 4rem; padding-top: 4rem; }
+      .case .results-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .transformation-grid { grid-template-columns: 1fr 1fr; }
       .stats-row { gap: 1.5rem; justify-content: center; }
       .stats-divider { display: none; }
@@ -263,6 +283,9 @@
       .hero-headline { font-size: 3rem; }
       #slideshow { aspect-ratio: 1/1 !important; }
       .transformation-grid { grid-template-columns: 1fr; }
+      .result-images.three { gap: .5rem; }
+      .result-images.three .result-label { font-size: .85rem; padding: .8rem .5rem .45rem; }
+      .case-stats { gap: 1.4rem; }
     }
   </style>
 </head>
@@ -440,19 +463,63 @@
         <div>
           <p class="label reveal">Klienten-Ergebnis</p>
           <h2 class="section-headline reveal reveal-d1">Echte <span>Transformation.</span><br>Echte Menschen.</h2>
-          <p class="about-text reveal reveal-d2">Ein Klient, den ich seit August begleiten darf — starke Lebensveränderung, trotzdem alles ausbalanciert. Das Ergebnis spricht für sich.</p>
-          <a class="btn-primary reveal reveal-d2" href="https://www.instagram.com/marvin_freitag/" target="_blank" style="margin-top:1.5rem">Mehr auf Instagram</a>
+          <p class="about-text reveal reveal-d2">Ein Klient, den ich seit August 2025 begleite. Große Veränderungen im Leben und trotzdem alles ausbalanciert. Das Ergebnis spricht für sich.</p>
+          <div class="case-stats reveal reveal-d2">
+            <div class="case-stat"><b>−6 kg</b><small>Aug–Dez 2025</small></div>
+          </div>
+          <a class="btn-primary reveal reveal-d2" href="https://www.instagram.com/marvin_freitag/" target="_blank" style="margin-top:2rem">Mehr auf Instagram</a>
         </div>
         <div class="result-images reveal reveal-d1">
           <div class="result-item">
-            <img class="result-img" src="https://framerusercontent.com/images/LwTqaJHV936L4KoeKmlfKrq6HE.jpeg" alt="Vorher – August 2025" />
-            <div class="result-label">August <span>2025</span></div>
+            <img class="result-img" src="klient-2025-08.jpg" alt="Klient von hinten, August 2025, 108 kg" loading="lazy" />
+            <div class="result-label">August <span>2025</span><span class="kg">108 kg</span></div>
           </div>
           <div class="result-item">
-            <img class="result-img" src="https://framerusercontent.com/images/1TliZWEITJXSEBs8njFdgVvROYM.jpeg" alt="Nachher – Dezember 2025" />
-            <div class="result-label">Dezember <span>2025</span></div>
+            <img class="result-img" src="klient-2025-12.jpg" alt="Klient von hinten, Dezember 2025, 102 kg" loading="lazy" />
+            <div class="result-label">Dezember <span>2025</span><span class="kg">102 kg</span></div>
           </div>
         </div>
+      </div>
+      <figure class="weight-chart reveal">
+        <figcaption>
+          <div class="weight-chart-title">Gewichtsverlauf</div>
+          <div class="weight-chart-sub">Wochenschnitt in kg, August bis Dezember 2025</div>
+        </figcaption>
+        <svg id="wc-svg-1" viewBox="0 0 900 300" role="img" aria-label="Gewichtsverlauf des Klienten: von 107,4 kg im August 2025 auf 102,6 kg im Dezember 2025."></svg>
+        <div class="wc-tip" id="wc-tip-1"></div>
+      </figure>
+
+      <!-- KLIENT DANIEL: Bilder als daniel-2026-08.jpg / daniel-2026-11.jpg in den Hauptordner legen -->
+      <div class="case">
+        <div class="results-grid">
+          <div>
+            <p class="label reveal">Klienten-Ergebnis · Daniel</p>
+            <h3 class="case-head reveal reveal-d1">Voller <span>Kalender.</span> Trotzdem <span>Ergebnis.</span></h3>
+            <p class="about-text reveal reveal-d2">Daniel ist selbstständiger Fotograf und arbeitet viel. Trotzdem hat er in 16 Wochen 7,5&nbsp;kg verloren, ohne Crash-Diät und mit im Schnitt rund 3.200&nbsp;kcal am Tag. Der Plan passt sich seinem Alltag an, nicht umgekehrt.</p>
+            <div class="case-stats reveal reveal-d2">
+              <div class="case-stat"><b>−7,5 kg</b><small>in 16 Wochen</small></div>
+              <div class="case-stat"><b>Ø 3.200</b><small>kcal pro Tag in der Diät</small></div>
+            </div>
+          </div>
+          <div class="result-images reveal reveal-d1">
+            <div class="result-item">
+              <img class="result-img" src="daniel-2026-08.jpg" alt="Daniel, August 2026, 100 kg" loading="lazy" onerror="this.outerHTML='<div class=&quot;result-ph&quot;>Bild folgt</div>'" />
+              <div class="result-label">August <span>2026</span><span class="kg">100 kg</span></div>
+            </div>
+            <div class="result-item">
+              <img class="result-img" src="daniel-2026-11.jpg" alt="Daniel, November 2026, 92,5 kg" loading="lazy" onerror="this.outerHTML='<div class=&quot;result-ph&quot;>Bild folgt</div>'" />
+              <div class="result-label">November <span>2026</span><span class="kg">92,5 kg</span></div>
+            </div>
+          </div>
+        </div>
+        <figure class="weight-chart reveal">
+          <figcaption>
+            <div class="weight-chart-title">Daniels Gewichtsverlauf</div>
+            <div class="weight-chart-sub">Wochenschnitt in kg, August bis November 2026</div>
+          </figcaption>
+          <svg id="wc-svg-3" viewBox="0 0 900 300" role="img" aria-label="Gewichtsverlauf von Daniel: von 99,3 kg Anfang August 2026 auf 93,1 kg Ende November 2026."></svg>
+          <div class="wc-tip" id="wc-tip-3"></div>
+        </figure>
       </div>
     </div>
   </section>
@@ -815,6 +882,86 @@
     }
 
     // Scroll Reveal
+    // ─── Gewichtsverläufe der Klienten (Wochenschnitt aus den Coaching-Sheets) ───
+    function gewichtsChart(svgId, tipId, D, opt) {
+      const svg = document.getElementById(svgId); if (!svg) return;
+      const tip = document.getElementById(tipId), box = svg.parentElement;
+      const kg = v => v.toFixed(1).replace('.', ',') + ' kg';
+      const MON = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+      const L = 34, R = 14, T = 14, B = 28, yMin = opt.yMin, yMax = opt.yMax;
+      let W, H, x, y, lx, dot;
+      function draw() {
+        W = Math.round(box.clientWidth - 2 * parseFloat(getComputedStyle(box).paddingLeft)) || 900;
+        const klein = W < 560;
+        H = klein ? 230 : 300;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        x = i => L + i * (W - L - R) / (D.length - 1);
+        y = v => T + (yMax - v) * (H - T - B) / (yMax - yMin);
+        const step = x(1) - x(0);
+        let o = '';
+        // Phasen (optional)
+        if (opt.phaseAt) {
+          o += `<rect x="${x(opt.phaseAt) - step / 2}" y="${T}" width="${W - R - x(opt.phaseAt) + step / 2}" height="${H - T - B}" fill="rgba(232,101,10,.06)"/>`;
+          o += `<text x="${L + 6}" y="${T + 14}" fill="#7a7a7a" font-size="10" font-weight="700" letter-spacing="1.5">${opt.phasen[0]}</text>`;
+          o += `<text x="${W - R - 6}" y="${T + 14}" fill="#7a7a7a" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="end">${opt.phasen[1]}</text>`;
+        }
+        // Raster + y-Achse
+        const yStep = klein ? opt.yStep * 2 : opt.yStep;
+        for (let v = yMin; v <= yMax; v += yStep) {
+          o += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(240,237,232,.06)"/>`;
+          o += `<text x="${L - 7}" y="${y(v) + 4}" fill="#7a7a7a" font-size="11" text-anchor="end">${v}</text>`;
+        }
+        // x-Achse: Monatsanfänge (auf dem Handy ggf. jeder zweite)
+        const monate = new Set(D.map(([d]) => d.slice(3))).size;
+        let last = '', n = 0;
+        D.forEach(([d], i) => { const m = d.slice(3, 5); if (m !== last) { last = m; if (!klein || monate <= 6 || n % 2 === 0) o += `<text x="${x(i)}" y="${H - 8}" fill="#7a7a7a" font-size="11" text-anchor="middle">${MON[+m - 1]}</text>`; n++; } });
+        // Linie
+        o += `<path d="${D.map(([, v], i) => [v, i]).filter(([v]) => v != null).map(([v, i], k) => (k ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ')}" fill="none" stroke="#E8650A" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+        // Markierungen: Start, ggf. Höchststand, aktuell
+        const marks = [[0, 'start'], [D.length - 1, 'end']];
+        if (opt.peak) marks.splice(1, 0, [D.reduce((m, d, i) => d[1] != null && d[1] > D[m][1] ? i : m, 0), 'peak']);
+        marks.forEach(([i, k]) => {
+          const cx = x(i), cy = y(D[i][1]);
+          o += `<circle cx="${cx}" cy="${cy}" r="5" fill="#E8650A" stroke="#161616" stroke-width="2"/>`;
+          const anchor = k === 'start' ? 'start' : k === 'end' ? 'end' : 'middle';
+          const unten = !(k === 'peak' || (k === 'start' && opt.startOben));
+          o += `<text x="${cx}" y="${unten ? cy + 20 : cy - 12}" fill="#f0ede8" font-size="13" font-weight="700" text-anchor="${anchor}">${kg(D[i][1])}</text>`;
+        });
+        // Hover-Ebene
+        o += `<line class="wc-x" y1="${T}" y2="${H - B}" stroke="rgba(240,237,232,.35)" stroke-width="1" opacity="0"/>`;
+        o += `<circle class="wc-dot" r="5" fill="#E8650A" stroke="#f0ede8" stroke-width="2" opacity="0"/>`;
+        o += `<rect class="wc-hit" x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>`;
+        svg.innerHTML = o;
+        lx = svg.querySelector('.wc-x'); dot = svg.querySelector('.wc-dot');
+        const hit = svg.querySelector('.wc-hit');
+        hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', hide);
+        hide();
+      }
+      function show(e) {
+        const r = svg.getBoundingClientRect();
+        const px = (e.clientX - r.left) * W / r.width;
+        let i = Math.max(0, Math.min(D.length - 1, Math.round((px - L) / (x(1) - x(0)))));
+        if (D[i][1] == null) i = i > 0 ? i - 1 : i + 1;
+        const cx = x(i), cy = y(D[i][1]);
+        lx.setAttribute('x1', cx); lx.setAttribute('x2', cx); lx.setAttribute('opacity', 1);
+        dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('opacity', 1);
+        tip.innerHTML = `<b>${kg(D[i][1])}</b> <span>· Woche ab ${D[i][0]}</span>`;
+        const br = box.getBoundingClientRect();
+        let left = r.left - br.left + cx * r.width / W;
+        left = Math.max(tip.offsetWidth / 2 + 4, Math.min(br.width - tip.offsetWidth / 2 - 4, left));
+        tip.style.left = left + 'px'; tip.style.top = (r.top - br.top + cy * r.height / H - 8) + 'px'; tip.style.opacity = 1;
+      }
+      function hide() { tip.style.opacity = 0; if (lx) { lx.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); } }
+      draw();
+      let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150); });
+    }
+    // Klient (anonym), Diät August bis Dezember 2025 – [Wochenstart, kg]
+    gewichtsChart('wc-svg-1', 'wc-tip-1', [['18.08.25',107.4],['25.08.25',106.5],['01.09.25',106.4],['08.09.25',106.5],['15.09.25',106.0],['22.09.25',106.1],['29.09.25',105.8],['06.10.25',105.6],['13.10.25',105.5],['20.10.25',104.8],['27.10.25',104.2],['03.11.25',103.5],['10.11.25',103.9],['17.11.25',103.4],['24.11.25',102.8],['01.12.25',102.6]],
+      { yMin: 100, yMax: 110, yStep: 2, startOben: true });
+    // Daniel: Diät KW 32 bis KW 48 2026 (KW 40 ohne Wert)
+    gewichtsChart('wc-svg-3', 'wc-tip-3', [['03.08.26',99.3],['10.08.26',99.0],['17.08.26',98.0],['24.08.26',97.1],['31.08.26',96.9],['07.09.26',96.6],['14.09.26',96.3],['21.09.26',96.0],['28.09.26',null],['05.10.26',95.3],['12.10.26',94.8],['19.10.26',94.5],['26.10.26',94.6],['02.11.26',94.0],['09.11.26',93.3],['16.11.26',93.3],['23.11.26',93.1]],
+      { yMin: 92, yMax: 100, yStep: 2, startOben: true });
+
     const reveals = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
