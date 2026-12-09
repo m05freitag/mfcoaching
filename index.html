@@ -466,6 +466,43 @@
         <h2 class="section-headline reveal reveal-d1">Echte <span>Transformation.</span><br>Echte Menschen.</h2>
       </div>
 
+      <!-- KLIENT SIMON -->
+      <div class="case">
+        <div class="results-grid">
+          <div>
+            <p class="label reveal">Klienten-Ergebnis · Simon</p>
+            <h3 class="case-head reveal reveal-d1">Erst <span>aufbauen.</span> Dann <span>definieren.</span></h3>
+            <p class="about-text reveal reveal-d2">Simon begleite ich seit Dezember 2025. Bis August haben wir sauber Masse aufgebaut, seitdem läuft die Diät in Richtung Bühne. Jede Woche getrackt, jede Woche nachjustiert.</p>
+            <div class="case-stats reveal reveal-d2">
+              <div class="case-stat"><b>+6 kg</b><small>Aufbau · Jan–Aug</small></div>
+              <div class="case-stat"><b>−10 kg</b><small>Diät · Aug–Dez</small></div>
+            </div>
+          </div>
+          <div class="result-images three reveal reveal-d1">
+            <div class="result-item">
+              <img class="result-img" src="simon-2026-01.jpg" alt="Simon, Januar 2026, 70 kg" loading="lazy" onerror="this.outerHTML='<div class=&quot;result-ph&quot;>Bild folgt</div>'" />
+              <div class="result-label">Januar <span>2026</span><span class="kg">70 kg</span></div>
+            </div>
+            <div class="result-item">
+              <img class="result-img" src="simon-2026-08.jpg" alt="Simon, August 2026, 76 kg" loading="lazy" onerror="this.outerHTML='<div class=&quot;result-ph&quot;>Bild folgt</div>'" />
+              <div class="result-label">August <span>2026</span><span class="kg">76 kg</span></div>
+            </div>
+            <div class="result-item">
+              <img class="result-img" src="simon-2026-12.jpg" alt="Simon, Dezember 2026, 66 kg" loading="lazy" onerror="this.outerHTML='<div class=&quot;result-ph&quot;>Bild folgt</div>'" />
+              <div class="result-label">Dezember <span>2026</span><span class="kg">66 kg</span></div>
+            </div>
+          </div>
+        </div>
+        <figure class="weight-chart reveal" id="weight-chart">
+          <figcaption>
+            <div class="weight-chart-title">Simons Gewichtsverlauf</div>
+            <div class="weight-chart-sub">Wochenschnitt in kg, Dezember 2025 bis heute</div>
+          </figcaption>
+          <svg id="wc-svg-2" viewBox="0 0 900 300" role="img" aria-label="Gewichtsverlauf von Simon: von 68 kg im Dezember 2025 auf 75,8 kg im August 2026, danach Diät auf 66 kg im Dezember 2026."></svg>
+          <div class="wc-tip" id="wc-tip-2"></div>
+        </figure>
+      </div>
+
       <!-- KLIENT DANIEL: Bilder als daniel-2026-08.jpg / daniel-2026-11.jpg in den Hauptordner legen -->
       <div class="case">
         <div class="results-grid">
@@ -970,6 +1007,10 @@
     // Klient (anonym), Diät August bis Dezember 2025 – [Wochenstart, kg]
     gewichtsChart('wc-svg-1', 'wc-tip-1', [['18.08.25',107.4],['25.08.25',106.5],['01.09.25',106.4],['08.09.25',106.5],['15.09.25',106.0],['22.09.25',106.1],['29.09.25',105.8],['06.10.25',105.6],['13.10.25',105.5],['20.10.25',104.8],['27.10.25',104.2],['03.11.25',103.5],['10.11.25',103.9],['17.11.25',103.4],['24.11.25',102.8],['01.12.25',102.6]],
       { yMin: 100, yMax: 110, yStep: 2, startOben: true });
+    // Simon: Aufbau bis August 2026, danach Diät
+    gewichtsChart('wc-svg-2', 'wc-tip-2', [['15.12.25',68.0],['22.12.25',68.0],['29.12.25',68.6],['05.01.26',68.9],['12.01.26',69.2],['19.01.26',69.5],['26.01.26',69.2],['02.02.26',69.7],['09.02.26',70.3],['16.02.26',70.6],['23.02.26',71.0],['02.03.26',71.3],['09.03.26',71.3],['16.03.26',71.5],['23.03.26',72.0],['30.03.26',72.2],['06.04.26',72.5],['13.04.26',72.9],['20.04.26',72.5],['27.04.26',72.7],['04.05.26',73.0],['11.05.26',73.0],['18.05.26',73.3],['25.05.26',73.6],['01.06.26',73.9],['08.06.26',74.4],['15.06.26',74.4],['22.06.26',74.5],['29.06.26',74.8],['06.07.26',75.3],['13.07.26',75.5],['20.07.26',75.4],['27.07.26',75.7],['03.08.26',75.8],['10.08.26',74.9],['17.08.26',73.9],['24.08.26',73.7],['31.08.26',73.4],['07.09.26',72.3],['14.09.26',71.7],['21.09.26',70.9],['28.09.26',70.3],['05.10.26',69.6],['12.10.26',69.1],['19.10.26',68.7],['26.10.26',68.4],['02.11.26',67.7],['09.11.26',67.7],['16.11.26',66.9],['23.11.26',66.7],['30.11.26',66.2],['07.12.26',66.0]],
+      { yMin: 64, yMax: 78, yStep: 2, peak: true, phaseAt: 34, phasen: ['AUFBAU', 'DIÄT'] });
+
     // Daniel: Diät KW 32 bis KW 48 2026 (KW 40 ohne Wert)
     gewichtsChart('wc-svg-3', 'wc-tip-3', [['03.08.26',99.3],['10.08.26',99.0],['17.08.26',98.0],['24.08.26',97.1],['31.08.26',96.9],['07.09.26',96.6],['14.09.26',96.3],['21.09.26',96.0],['28.09.26',null],['05.10.26',95.3],['12.10.26',94.8],['19.10.26',94.5],['26.10.26',94.6],['02.11.26',94.0],['09.11.26',93.3],['16.11.26',93.3],['23.11.26',93.1]],
       { yMin: 92, yMax: 100, yStep: 2, startOben: true });
