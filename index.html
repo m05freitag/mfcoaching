@@ -157,6 +157,13 @@
     .result-images.three { grid-template-columns: repeat(3, 1fr); gap: .8rem; }
     .result-item .kg { display: block; font-family: var(--dm); font-size: .75rem; letter-spacing: 0; color: var(--grey); margin-top: .1rem; }
     .result-ph { width: 100%; aspect-ratio: 3/4; border-radius: 4px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: .65rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); background: var(--bg3); }
+    .client-quote { margin: 3rem auto 0; max-width: 780px; }
+    .client-quote-img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); }
+    .client-quote-bubble { display: none; position: relative; background: #1f2c34; color: #e9edef; font-size: .95rem; line-height: 1.5; padding: .8rem 1rem 1.4rem; border-radius: 0 12px 12px 12px; margin-bottom: 1.2rem; }
+    .client-quote-bubble .time { position: absolute; right: .8rem; bottom: .35rem; font-size: .68rem; color: #8696a0; }
+    .client-quote-bubble .react { position: absolute; left: .6rem; bottom: -1.1rem; font-size: .8rem; background: #1f2c34; border: 2px solid var(--bg); border-radius: 999px; padding: .1rem .35rem; }
+    .client-quote figcaption { margin-top: .7rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); text-align: right; }
+    @media (max-width: 600px) { .client-quote-img { display: none; } .client-quote-bubble { display: block; } }
     .weight-chart { margin-top: 3rem; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.4rem 1.4rem 1rem; position: relative; }
     .weight-chart-title { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); }
     .weight-chart-sub { font-size: .8rem; color: var(--grey); margin: .2rem 0 .8rem; }
@@ -503,6 +510,11 @@
             </div>
           </div>
         </div>
+        <figure class="client-quote reveal">
+          <img class="client-quote-img" src="daniel-feedback.png" alt="WhatsApp-Nachricht von Daniel: Hi Marvin. An dieser Stelle ein grosses Lob an dich. Dank deiner Unterstützung komme ich Schritt für Schritt in top Form. Du warst definitiv die richtige Wahl." loading="lazy" />
+          <blockquote class="client-quote-bubble">Hi Marvin. An dieser Stelle ein grosses Lob an dich. Dank deiner Unterstützung komme ich Schritt für Schritt in top Form ☺️. Du warst definitiv die richtige Wahl 💪🏻💪🏻💪🏻.<span class="time">18:52</span><span class="react">❤️</span></blockquote>
+          <figcaption>Daniel per WhatsApp</figcaption>
+        </figure>
         <figure class="weight-chart reveal">
           <figcaption>
             <div class="weight-chart-title">Daniels Gewichtsverlauf</div>
