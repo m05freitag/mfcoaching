@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marvin Freitag – Fitness & Biomechanik Coaching</title>
-  <meta name="description" content="Individuelles Online Coaching für Muskelaufbau, Ernährung und echte Transformation. Praxis trifft Theorie — Oldschool-Prinzipien, Newschool-Wissen." />
+  <title>Online Coaching für Muskelaufbau & Diät | Marvin Freitag</title>
+  <meta name="description" content="1:1 Online Coaching für Muskelaufbau, Diät und Natural Bodybuilding. Biomechanisch geplanter Trainings- und Ernährungsplan, wöchentliche Check-ins. Jetzt kostenloses Erstgespräch sichern." />
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/favicon.png" />
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet" />
@@ -49,7 +49,15 @@
     .nav-links a:hover { color: var(--orange); }
     .nav-links a, .nav-cta { white-space: nowrap; }
     /* Viele Reiter → Burger-Menü schon bei mittlerer Bildschirmbreite */
-    @media (max-width: 1360px) { .nav-links, .nav-cta { display: none; } .burger { display: flex; } }
+    @media (max-width: 1100px) { .nav-links, .nav-cta { display: none; } .burger { display: flex; } }
+    .nav-more { position: relative; }
+    .nav-dropdown { display: none; position: absolute; top: 100%; right: 0; padding-top: 1.1rem; min-width: 210px; }
+    .nav-dropdown::before { content: ''; position: absolute; inset: 1.1rem 0 0 0; background: rgba(13,13,13,.97); border: 1px solid var(--border); border-radius: 3px; z-index: -1; }
+    .nav-dropdown a { display: block; padding: .6rem 1rem; }
+    .nav-more:hover .nav-dropdown, .nav-more:focus-within .nav-dropdown { display: block; }
+    .mobile-more { display: flex; flex-direction: column; gap: 1rem; margin-top: .6rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+    .mobile-more span { font-size: .65rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); }
+    .mobile-more a { font-size: .78rem; }
     .nav-links .nav-new, .mobile-menu .nav-new { font-size: .58rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0d0d0d; background: var(--orange); padding: .18rem .5rem; border-radius: 2px; white-space: nowrap; transition: background .2s; }
     .nav-links .nav-new, .mobile-menu .nav-new { margin-left: .35rem; vertical-align: middle; }
     .nav-cta { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: var(--orange); color: #0d0d0d; padding: .45rem 1.1rem; border-radius: 2px; transition: background .2s, transform .15s; }
@@ -248,6 +256,43 @@
     .footer-links a { font-size: .72rem; color: var(--grey); transition: color .2s; }
     .footer-links a:hover { color: var(--orange); }
 
+    /* COACHING-FOKUS */
+    .hero-trust { margin-top: 1.2rem; font-size: .78rem; color: var(--grey); opacity: 0; animation: fadeUp .7s .65s forwards; }
+    .offers-grid.focus { grid-template-columns: 1.45fr 1fr 1fr; align-items: stretch; }
+    .offer-card.featured { background: linear-gradient(160deg, rgba(232,101,10,.12), var(--bg3) 55%); }
+    .offer-card.featured::before { content: 'HAUPTANGEBOT'; }
+    .offer-card.featured .offer-title { font-size: 2rem; }
+    .offer-price { font-size: .82rem; color: var(--white); margin: -.6rem 0 1.4rem; padding: .7rem .9rem; border: 1px dashed var(--border); border-radius: 3px; }
+    .offer-price b { color: var(--orange); font-weight: 700; }
+    .section-cta { margin-top: 3rem; text-align: center; }
+    .section-cta p { font-size: .8rem; color: var(--grey); margin-top: .8rem; }
+    #ablauf { background: var(--bg); }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; counter-reset: step; }
+    .step { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.8rem 1.5rem; position: relative; }
+    .step-num { font-family: var(--bebas); font-size: 3rem; line-height: 1; color: var(--orange); margin-bottom: .6rem; }
+    .step h3 { font-family: var(--bebas); font-size: 1.35rem; letter-spacing: .04em; margin-bottom: .5rem; }
+    .step p { font-size: .85rem; color: var(--grey); line-height: 1.65; }
+    .about-story { margin-top: 1.4rem; padding: 1.2rem 1.4rem; border-left: 2px solid var(--orange); background: var(--bg3); border-radius: 0 3px 3px 0; }
+    .about-story p { color: var(--white); font-size: .92rem; line-height: 1.7; margin: 0; }
+    .about-story a { color: var(--orange); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-note { font-size: .75rem; color: var(--grey); }
+    .contact-link.whatsapp { border-color: rgba(37,211,102,.45); }
+    .contact-link.whatsapp:hover { border-color: #25d366; }
+    .partner-compact { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.5rem 1.8rem; }
+    .partner-compact p { font-size: .85rem; color: var(--grey); max-width: 620px; }
+    .partner-compact .code { font-family: var(--bebas); font-size: 1.6rem; letter-spacing: .12em; color: var(--white); border: 1.5px dashed var(--orange); border-radius: 3px; padding: .2rem 1rem; cursor: pointer; background: rgba(232,101,10,.08); }
+    .mobile-cta { display: none; }
+    @media (max-width: 900px) {
+      .offers-grid.focus { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .mobile-cta { display: block; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 98; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.6); transform: translateY(160%); transition: transform .3s; }
+      .mobile-cta.show { transform: none; }
+      footer { padding-bottom: 6rem; }
+    }
+    @media (max-width: 600px) { .steps-grid { grid-template-columns: 1fr; } }
+
     /* ANIMATIONS */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -297,47 +342,57 @@
   <nav>
     <div class="nav-logo">MF<span>.</span>Coaching</div>
     <ul class="nav-links">
+      <li><a href="#resultat">Ergebnisse</a></li>
+      <li><a href="#angebote">Coaching</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
       <li><a href="#ueber-mich">Über mich</a></li>
-      <li><a href="#angebote">Leistungen</a></li>
-      <li><a href="#resultat">Resultate</a></li>
-      <li><a href="wettkampf.html">1. Wettkampfsaison</a></li>
-      <li><a href="ranking.html">GIGAS (Produktranking)</a></li>
-      <li><a href="kalorienrechner.html">Kalorienrechner</a></li>
-      <li><a href="#wissen">Wissen</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li class="nav-more">
+        <a href="#wissen">Mehr ▾</a>
+        <div class="nav-dropdown">
+          <a href="wettkampf.html">1. Wettkampfsaison</a>
+          <a href="kalorienrechner.html">Kalorienrechner</a>
+          <a href="#wissen">Biomechanik-Wissen</a>
+          <a href="ranking.html">Produkt-Ranking</a>
+        </div>
+      </li>
     </ul>
-    <a class="nav-cta" href="#kontakt">Jetzt anfragen</a>
+    <a class="nav-cta" href="#kontakt">Kostenloses Erstgespräch</a>
     <button class="burger" id="burger" aria-label="Menü öffnen">
       <span></span><span></span><span></span>
     </button>
   </nav>
   <div class="mobile-menu" id="mobile-menu">
+    <a href="#resultat" onclick="closeMenu()">Ergebnisse</a>
+    <a href="#angebote" onclick="closeMenu()">Coaching</a>
+    <a href="#ablauf" onclick="closeMenu()">Ablauf</a>
     <a href="#ueber-mich" onclick="closeMenu()">Über mich</a>
-    <a href="#angebote" onclick="closeMenu()">Leistungen</a>
-    <a href="#resultat" onclick="closeMenu()">Resultate</a>
-    <a href="wettkampf.html" onclick="closeMenu()">1. Wettkampfsaison</a>
-    <a href="ranking.html" onclick="closeMenu()">GIGAS (Produktranking)</a>
-    <a href="kalorienrechner.html" onclick="closeMenu()">Kalorienrechner</a>
-    <a href="#wissen" onclick="closeMenu()">Wissen</a>
     <a href="#faq" onclick="closeMenu()">FAQ</a>
-    <a href="#kontakt" onclick="closeMenu()" style="color:var(--orange)">Jetzt anfragen →</a>
+    <a href="#kontakt" onclick="closeMenu()" style="color:var(--orange)">Kostenloses Erstgespräch →</a>
+    <div class="mobile-more">
+      <span>Mehr</span>
+      <a href="wettkampf.html" onclick="closeMenu()">1. Wettkampfsaison</a>
+      <a href="kalorienrechner.html" onclick="closeMenu()">Kalorienrechner</a>
+      <a href="#wissen" onclick="closeMenu()">Biomechanik-Wissen</a>
+      <a href="ranking.html" onclick="closeMenu()">Produkt-Ranking</a>
+    </div>
   </div>
 
   <!-- HERO -->
   <section id="hero">
     <div class="container hero-grid">
       <div>
-        <p class="hero-eyebrow">Fitness & Biomechanik Coaching · Kiel</p>
+        <p class="hero-eyebrow">Online Coaching · Natural Bodybuilding · Biomechanik</p>
         <h1 class="hero-headline">
-          Deine beste<br>
-          <em>Form</em>
-          beginnt hier.
+          Muskelaufbau<br>& Diät.
+          <em>Mit System.</em>
         </h1>
-        <p class="hero-sub">Individuelles Online Coaching für Muskelaufbau, Ernährung und echte Transformation. Praxis trifft Theorie — Oldschool-Prinzipien, Newschool-Wissen.</p>
+        <p class="hero-sub">Dein 1:1 Online Coaching mit Trainings- und Ernährungsplan, der zu deinem Körperbau und deinem Alltag passt. Jede Woche Check-in, jede Woche Anpassung. Kein Hype, nur Prinzipien, die funktionieren.</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#kontakt">Coaching anfragen</a>
-          <a class="btn-ghost" href="#angebote">Leistungen ansehen</a>
+          <a class="btn-primary" href="#kontakt">Kostenloses Erstgespräch</a>
+          <a class="btn-ghost" href="#resultat">Ergebnisse ansehen</a>
         </div>
+        <p class="hero-trust">✓ Unverbindlich &nbsp;·&nbsp; ✓ Antwort meist innerhalb von 24 Stunden &nbsp;·&nbsp; ✓ Persönlich von mir betreut</p>
       </div>
       <div class="hero-visual">
         <div class="hero-glow"></div>
@@ -373,90 +428,12 @@
         <div class="stats-divider"></div>
         <div class="stat-item"><div class="stat-num">2+</div><div class="stat-label">Jahre Coaching-Erfahrung</div></div>
         <div class="stats-divider"></div>
-        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Prinzipienbasiertes Training</div></div>
+        <div class="stat-item"><div class="stat-num">1:1</div><div class="stat-label">Persönliche Betreuung</div></div>
         <div class="stats-divider"></div>
-        <div class="stat-item"><div class="stat-num">GIGAS</div><div class="stat-label"><a href="https://gigasnutrition.com/?ref=freitag" target="_blank" style="color:var(--orange);text-decoration:none;transition:opacity .2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">Nutrition Partner ↗</a></div></div>
+        <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Eigene Natural-Shows 2026</div></div>
       </div>
     </div>
   </div>
-
-  <!-- ÜBER MICH -->
-  <section id="ueber-mich">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-img-wrap reveal">
-          <img
-            class="about-img"
-            src="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/marvin.jpg"
-            alt="Marvin Freitag"
-          />
-          <div class="about-badge">Kiel,<br>Deutschland</div>
-        </div>
-        <div>
-          <p class="label reveal">Über mich</p>
-          <h2 class="section-headline reveal reveal-d1">Moin, ich bin <span>Marvin!</span></h2>
-          <p class="about-text reveal reveal-d2">Ich trainiere seit über sieben Jahren im Bereich Fitness und Bodybuilding und beschäftige mich intensiv mit Training und Ernährung. Seit über zwei Jahren coache ich Athletinnen und Athleten auf ihrem Weg zu ihrem persönlichen Traumkörper.</p>
-          <p class="about-text reveal reveal-d2">Schon seit 2020 helfe ich nebenbei Freunden und kostenlos Leuten auf Instagram – und lade seitdem auch Videos zu diesen Themen auf YouTube hoch.</p>
-          <p class="about-text reveal reveal-d2">Als Fitness- und Biomechanik-Coach aus Kiel baue ich jeden Plan auf einem echten wissenschaftlichen Fundament auf. Kein Hype, keine Trends — nur Prinzipien, die funktionieren.</p>
-          <div class="about-principles reveal reveal-d3">
-            <div class="principle"><div class="principle-dot"></div><span>Praxis & Theorie — immer kombiniert, nie getrennt</span></div>
-            <div class="principle"><div class="principle-dot"></div><span>Oldschool-Weisheit trifft Newschool-Wissenschaft</span></div>
-            <div class="principle"><div class="principle-dot"></div><span>Individuelle Hebel- und Biomechanik-Analyse</span></div>
-            <div class="principle"><div class="principle-dot"></div><span>Langfristige Entwicklung vor kurzfristigen Ergebnissen</span></div>
-            <div class="principle"><div class="principle-dot"></div><span>Transparente Kommunikation & klare Erwartungen</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LEISTUNGEN -->
-  <section id="angebote">
-    <div class="container">
-      <p class="label reveal">Leistungen</p>
-      <h2 class="section-headline reveal reveal-d1">Was ich für dich<br><span>leisten kann.</span></h2>
-      <p class="section-intro reveal reveal-d2">Kein Plan von der Stange. Jedes Angebot ist auf deine individuellen Ziele, Körperproportionen und Lebensumstände abgestimmt.</p>
-      <div class="offers-grid">
-        <div class="offer-card reveal">
-          <div class="offer-num">01</div>
-          <h3 class="offer-title">Personal Training</h3>
-          <p class="offer-desc">1:1 Training mit mir in Kiel — in wenigen Stunden dein Training auf ein komplett neues Niveau heben. Ideal für alle die direkte Anleitung und sofortiges Feedback wollen.</p>
-          <ul class="offer-features">
-            <li>Vor Ort in Kiel & Umgebung</li>
-            <li>Sofortige Technikkorrektur</li>
-            <li>Biomechanische Analyse live</li>
-            <li>Flexibel buchbar</li>
-          </ul>
-          <a class="offer-cta" href="#kontakt">Anfragen</a>
-        </div>
-        <div class="offer-card featured reveal reveal-d1">
-          <div class="offer-num">02</div>
-          <h3 class="offer-title">Online 1:1 Coaching</h3>
-          <p class="offer-desc">Kontinuierliche Betreuung mit Trainings- & Ernährungsplan, wöchentlichem Check-in und direktem Zugang zu mir.</p>
-          <ul class="offer-features">
-            <li>Training + Ernährung + Supplements</li>
-            <li>Wöchentliches Check-in</li>
-            <li>Videoanalyse deiner Übungen</li>
-            <li>WhatsApp-Support</li>
-            <li>Wöchentliche Anpassungen</li>
-          </ul>
-          <a class="offer-cta" href="#kontakt">Jetzt anfragen</a>
-        </div>
-        <div class="offer-card reveal reveal-d2">
-          <div class="offer-num">03</div>
-          <h3 class="offer-title">Trainingsplanung</h3>
-          <p class="offer-desc">Biomechanisch optimierter Trainingsplan — abgestimmt auf deine Anatomie, dein Ziel und deinen Alltag.</p>
-          <ul class="offer-features">
-            <li>Individuelle Übungsauswahl</li>
-            <li>Hebelanalyse & Technikhinweise</li>
-            <li>Periodisierungsstruktur</li>
-          </ul>
-          <a class="offer-cta" href="#kontakt">Anfragen</a>
-        </div>
-      </div>
-      <p class="offers-note reveal">Alle Leistungen auch einzeln buchbar — außerdem: Ernährungsplanung, Blutbildanalysen, Supplementplanung & biomechanische Technikanalysen auf Anfrage.</p>
-    </div>
-  </section>
 
   <!-- RESULTAT -->
   <section id="resultat">
@@ -567,8 +544,127 @@
         </figure>
       </div>
 
-      <div class="results-more reveal">
-        <a class="btn-primary" href="https://www.instagram.com/marvin_freitag/" target="_blank">Mehr auf Instagram</a>
+      <div class="section-cta reveal">
+        <a class="btn-primary" href="#kontakt">Das will ich auch: Erstgespräch sichern</a>
+        <p>Mehr Ergebnisse und Einblicke auf <a href="https://www.instagram.com/marvin_freitag/" target="_blank" style="color:var(--orange);">Instagram</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section id="angebote">
+    <div class="container">
+      <p class="label reveal">Coaching</p>
+      <h2 class="section-headline reveal reveal-d1">Dein Weg zur<br><span>besten Form.</span></h2>
+      <p class="section-intro reveal reveal-d2">Kein Plan von der Stange. Alles ist auf dein Ziel, deine Körperproportionen und deinen Alltag abgestimmt. Egal ob Muskelaufbau, Diät oder die erste Natural-Show.</p>
+      <div class="offers-grid focus">
+        <div class="offer-card featured reveal">
+          <div class="offer-num">01</div>
+          <h3 class="offer-title">Online 1:1 Coaching</h3>
+          <p class="offer-desc">Die komplette Betreuung für Training, Ernährung und Alltag. Du hast einen festen Ansprechpartner, der deinen Fortschritt jede Woche auswertet und deinen Plan anpasst.</p>
+          <ul class="offer-features">
+            <li>Individueller Trainingsplan mit biomechanischer Übungsauswahl</li>
+            <li>Ernährungsplanung mit Makrovorgaben und Supplements</li>
+            <li>Wöchentlicher Check-in mit Anpassung</li>
+            <li>Videoanalyse deiner Übungen</li>
+            <li>Direkter WhatsApp-Support</li>
+            <li>Auf Wunsch Wettkampfvorbereitung</li>
+          </ul>
+          <!-- ENTWURF: Preis eintragen, z. B. "ab <b>XX €</b> pro Monat" -->
+          <p class="offer-price">Preis und Laufzeit besprechen wir im <b>kostenlosen Erstgespräch</b>.</p>
+          <a class="offer-cta" href="#kontakt">Kostenloses Erstgespräch</a>
+        </div>
+        <div class="offer-card reveal reveal-d1">
+          <div class="offer-num">02</div>
+          <h3 class="offer-title">Personal Training</h3>
+          <p class="offer-desc">1:1 Training mit mir in Kiel. In wenigen Stunden hebst du dein Training auf ein neues Niveau. Ideal für alle, die direkte Anleitung und sofortiges Feedback wollen.</p>
+          <ul class="offer-features">
+            <li>Vor Ort in Kiel & Umgebung</li>
+            <li>Sofortige Technikkorrektur</li>
+            <li>Biomechanische Analyse live</li>
+            <li>Flexibel buchbar</li>
+          </ul>
+          <a class="offer-cta" href="#kontakt">Anfragen</a>
+        </div>
+        <div class="offer-card reveal reveal-d2">
+          <div class="offer-num">03</div>
+          <h3 class="offer-title">Trainingsplanung</h3>
+          <p class="offer-desc">Ein biomechanisch optimierter Trainingsplan, abgestimmt auf deine Anatomie, dein Ziel und deinen Alltag. Ohne laufende Betreuung.</p>
+          <ul class="offer-features">
+            <li>Individuelle Übungsauswahl</li>
+            <li>Hebelanalyse & Technikhinweise</li>
+            <li>Periodisierungsstruktur</li>
+          </ul>
+          <a class="offer-cta" href="#kontakt">Anfragen</a>
+        </div>
+      </div>
+      <p class="offers-note reveal">Außerdem auf Anfrage: Ernährungsplanung, Blutbildanalysen, Supplementplanung und biomechanische Technikanalysen.</p>
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section id="ablauf">
+    <div class="container">
+      <p class="label reveal">Ablauf</p>
+      <h2 class="section-headline reveal reveal-d1">So läuft dein<br><span>Coaching ab.</span></h2>
+      <p class="section-intro reveal reveal-d2">Vom ersten Kontakt bis zum ersten Check-in. Einfach, klar und ohne Verpflichtung, bis du dich entscheidest.</p>
+      <div class="steps-grid">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3>Kurz bewerben</h3>
+          <p>Du füllst das Formular unten aus. Das dauert etwa zwei Minuten. So weiß ich vorab, wo du stehst und wo du hinwillst.</p>
+        </div>
+        <div class="step reveal reveal-d1">
+          <div class="step-num">02</div>
+          <h3>Kostenloses Erstgespräch</h3>
+          <p>Wir sprechen über dein Ziel, deinen Alltag und deine bisherigen Erfahrungen. Danach entscheidest du in Ruhe, ob wir zusammenarbeiten.</p>
+        </div>
+        <div class="step reveal reveal-d2">
+          <div class="step-num">03</div>
+          <h3>Dein individueller Plan</h3>
+          <p>Nach einem ausführlichen Anamnesebogen bekommst du deinen Trainings- und Ernährungsplan. Abgestimmt auf deinen Körperbau, dein Studio und deinen Alltag.</p>
+        </div>
+        <div class="step reveal reveal-d3">
+          <div class="step-num">04</div>
+          <h3>Wöchentliche Check-ins</h3>
+          <p>Jede Woche schickst du mir deinen Check-in. Ich werte alles aus, analysiere deine Technik und passe den Plan an. Dazwischen erreichst du mich per WhatsApp.</p>
+        </div>
+      </div>
+      <div class="section-cta reveal">
+        <a class="btn-primary" href="#kontakt">Jetzt Erstgespräch sichern</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÜBER MICH -->
+  <section id="ueber-mich">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal">
+          <img
+            class="about-img"
+            src="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/marvin.jpg"
+            alt="Marvin Freitag"
+          />
+          <div class="about-badge">Kiel,<br>Deutschland</div>
+        </div>
+        <div>
+          <p class="label reveal">Über mich</p>
+          <h2 class="section-headline reveal reveal-d1">Moin, ich bin <span>Marvin!</span></h2>
+          <p class="about-text reveal reveal-d2">Ich trainiere seit über sieben Jahren im Bereich Fitness und Bodybuilding und beschäftige mich intensiv mit Training und Ernährung. Seit über zwei Jahren coache ich Athletinnen und Athleten auf ihrem Weg zu ihrem persönlichen Traumkörper.</p>
+          <p class="about-text reveal reveal-d2">Schon seit 2020 helfe ich nebenbei Freunden und kostenlos Leuten auf Instagram – und lade seitdem auch Videos zu diesen Themen auf YouTube hoch.</p>
+          <p class="about-text reveal reveal-d2">Als Fitness- und Biomechanik-Coach aus Kiel baue ich jeden Plan auf einem echten wissenschaftlichen Fundament auf. Kein Hype, keine Trends — nur Prinzipien, die funktionieren.</p>
+          <div class="about-story reveal reveal-d2">
+            <p>2020 habe ich mit 75 kg angefangen. Bis März 2026 habe ich auf 110 kg aufgebaut und bin danach in die Diät für meine erste Natural-Saison gegangen: drei Shows in drei Wochen in der Klasse Bodybuilding Junioren (<a href="wettkampf.html">zu den Vlogs</a>). Aufbau, Diät und Bühne habe ich selbst durchlaufen. Genau diese Erfahrung steckt in jedem Plan, den ich schreibe.</p>
+          </div>
+          <div class="about-principles reveal reveal-d3">
+            <div class="principle"><div class="principle-dot"></div><span>Praxis & Theorie — immer kombiniert, nie getrennt</span></div>
+            <div class="principle"><div class="principle-dot"></div><span>Oldschool-Weisheit trifft Newschool-Wissenschaft</span></div>
+            <div class="principle"><div class="principle-dot"></div><span>Individuelle Hebel- und Biomechanik-Analyse</span></div>
+            <div class="principle"><div class="principle-dot"></div><span>Langfristige Entwicklung vor kurzfristigen Ergebnissen</span></div>
+            <div class="principle"><div class="principle-dot"></div><span>Transparente Kommunikation & klare Erwartungen</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -618,103 +714,6 @@
     </div>
   </section>
 
-  <!-- GIGAS NUTRITION PARTNER -->
-  <section id="partner" style="background:var(--bg2);padding:5rem 5vw;">
-    <div class="container">
-      <p class="label reveal">Offizieller Partner</p>
-
-      <!-- Logo + Headline nebeneinander -->
-      <div class="reveal reveal-d1" style="display:flex;align-items:center;gap:2rem;margin-bottom:1.2rem;flex-wrap:wrap;">
-        <img
-          src="https://gigasnutrition.com/cdn/shop/files/Logo-NEU-20182_3c96e2c6-28e8-481a-8fb3-849eeead7a06_938x151.png?v=1725031403"
-          alt="GIGAS Nutrition Logo"
-          style="height:48px;width:auto;filter:brightness(0) invert(1);opacity:.9;"
-        />
-      </div>
-
-      <div class="section-intro reveal reveal-d2" style="max-width:680px;">
-        <p style="margin-bottom:1rem;">Ich bestelle seit Jahren bei GIGAS – und habe auch schon viele andere Marken getestet, vor allem mit dem Fokus, Geld zu sparen. Als Allrounder, gerade was Geschmack und Auswahl angeht, kann aber einfach niemand mithalten. Besonders positiv ist der Support für Creator – das kann man wirklich mit gutem Gewissen unterstützen.</p>
-        <p style="margin-bottom:1rem;">Da ich ursprünglich GN-Athlet war (die Eigenmarke von GIGAS), habe ich bisher hauptsächlich GN-Produkte genutzt, teste aber auch immer mehr von GodsRage.</p>
-        <p><strong style="color:var(--white);font-weight:500;">Zur Transparenz:</strong> Auf Produkte von GN Laboratories, GodsRage und Frankys Bakery erhalte ich eine kleine Provision. Du kannst mich jederzeit auf <a href="https://www.instagram.com/marvin_freitag/" target="_blank" style="color:var(--orange);">Instagram</a> anschreiben und nach meiner Einschätzung zu bestimmten Produkten fragen.</p>
-      </div>
-
-      <!-- Produkt-Ranking Teaser -->
-      <a class="reveal" href="ranking.html" style="margin-top:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;background:linear-gradient(135deg,rgba(232,101,10,.14),rgba(232,101,10,.03));border:1px solid var(--orange);border-radius:4px;padding:1.8rem 2rem;text-decoration:none;transition:transform .2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
-        <div style="max-width:620px;">
-          <p style="font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:.4rem;">Neu · Selbst getestet</p>
-          <h3 style="font-family:var(--bebas);font-size:2rem;letter-spacing:.03em;line-height:1;margin-bottom:.5rem;">Mein Produkt-Ranking</h3>
-          <p style="font-size:.9rem;color:var(--grey);line-height:1.6;">Proteinpulver &amp; EAA – ehrlich nach Geschmack bewertet: im Reispudding, als Shake und im Porridge. Mit Video-Reviews und meinen Lieblingsrezepten.</p>
-        </div>
-        <span class="btn-primary" style="flex-shrink:0;">Zum Ranking →</span>
-      </a>
-
-      <!-- Rabattcode Banner -->
-      <div class="reveal" style="margin-top:2rem;background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:1.8rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;position:relative;overflow:hidden;">
-        <!-- Dezenter orange Streifen oben -->
-        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--orange);"></div>
-        <div>
-          <p style="font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:.4rem;">Exklusiver Rabatt</p>
-          <p style="font-size:.95rem;color:var(--grey);line-height:1.6;">Spare bei GIGAS Nutrition mit meinem persönlichen Code — einfach im Checkout eingeben.</p>
-        </div>
-        <div style="text-align:center;flex-shrink:0;">
-          <div style="font-family:var(--bebas);font-size:2.8rem;letter-spacing:.12em;color:var(--white);line-height:1;background:rgba(232,101,10,.1);border:1.5px dashed var(--orange);border-radius:4px;padding:.6rem 1.6rem;cursor:pointer;transition:background .2s;display:flex;align-items:center;justify-content:center;text-align:center;" onclick="navigator.clipboard.writeText('FREITAG');this.nextElementSibling.style.opacity='1';setTimeout(()=>this.nextElementSibling.style.opacity='0',1800)">FREITAG</div>
-          <p style="font-size:.7rem;color:var(--orange);margin-top:.4rem;opacity:0;transition:opacity .3s;">✓ Code kopiert!</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- WISSEN / BLOG -->
-  <section id="wissen">
-    <div class="container">
-      <p class="label reveal">Biomechanik-Wissen</p>
-      <h2 class="section-headline reveal reveal-d1">Kostenlos lernen.<br><span>Fundiert verstehen.</span></h2>
-      <p class="section-intro reveal reveal-d2">Artikel und Guides zu den Mechanismen hinter dem Training — verständlich erklärt, direkt anwendbar.</p>
-      <div class="reveal reveal-d2" style="margin-bottom:2.5rem;">
-        <a href="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/Biomechanik_Guide_MF_Coaching_1.pdf" target="_blank" download class="btn-primary" style="display:inline-flex;align-items:center;gap:.7rem;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Biomechanik-Guide kostenlos herunterladen
-        </a>
-      </div>
-      <div class="posts-grid">
-        <div class="post-card reveal">
-          <div class="post-thumb" style="padding:0;overflow:hidden;">
-            <img src="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/wissen2.jpg" alt="Momentarm" style="width:100%;height:100%;object-fit:cover;display:block;" />
-          </div>
-          <div class="post-body">
-            <p class="post-cat">Biomechanik</p>
-            <h3 class="post-title">Momentarme & Hebelgesetze im Krafttraining</h3>
-            <p class="post-excerpt">Warum deine Körperproportionen bestimmen, welche Übungen für dich optimal sind — und wie du das zu deinem Vorteil nutzt.</p>
-            <a class="post-link" href="https://www.instagram.com/p/DXCEeDrDcnH/?img_index=1" target="_blank">Mehr auf Instagram →</a>
-          </div>
-        </div>
-        <div class="post-card reveal reveal-d1">
-          <div class="post-thumb" style="padding:0;overflow:hidden;">
-            <img src="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/wissen3.jpg" alt="Warum Oldschool dein Potenzial killt" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />
-          </div>
-          <div class="post-body">
-            <p class="post-cat">Training</p>
-            <h3 class="post-title">Warum Oldschool dein Potenzial killt.</h3>
-            <p class="post-excerpt">Erklärt von einem 20-jährigen Naturalbodybuilder — was Oldschool-Training richtig macht und wo es dich limitiert.</p>
-            <a class="post-link" href="https://www.instagram.com/p/DPeSeObDLSe/?img_index=1" target="_blank">Mehr auf Instagram →</a>
-          </div>
-        </div>
-        <div class="post-card reveal reveal-d2">
-          <div class="post-thumb" style="padding:0;overflow:hidden;">
-            <img src="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/wissen1.jpg" alt="Trägheit & Momentum" style="width:100%;height:100%;object-fit:cover;display:block;" />
-          </div>
-          <div class="post-body">
-            <p class="post-cat">Physik im Training</p>
-            <h3 class="post-title">Trägheit & Momentum – strategisch nutzen oder vermeiden?</h3>
-            <p class="post-excerpt">Rotationsenergie, Massenträgheitsmoment und die Frage: Wann hilft Schwung, wann schadet er deinem Training?</p>
-            <a class="post-link" href="https://www.instagram.com/p/DXKLJszDfhQ/?img_index=1" target="_blank">Mehr auf Instagram →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- FAQ -->
   <section id="faq">
     <div class="container">
@@ -727,7 +726,7 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>Die Kosten hängen vom jeweiligen Vorhaben, dem Umfang und der Laufzeit ab. Schreib mir einfach eine Anfrage — ich erstelle dir ein individuelles Angebot.</p>
+            <p>Der Preis hängt von deinem Ziel, dem Betreuungsumfang und der Laufzeit ab. Im kostenlosen Erstgespräch bekommst du ein klares Angebot, ohne Verpflichtung.</p>
           </div>
         </div>
         <div class="faq-item">
@@ -736,7 +735,25 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>Schreib mir einfach eine Nachricht oder stelle eine Anfrage. Danach erhältst du einen kurzen Anamnesebogen, damit ich deine Ziele und deinen aktuellen Stand kenne.</p>
+            <p>Füll unten das kurze Bewerbungsformular aus. Ich melde mich in der Regel innerhalb von 24 Stunden und wir vereinbaren dein kostenloses Erstgespräch. Wenn wir zusammenarbeiten, bekommst du einen ausführlichen Anamnesebogen und danach deinen Plan.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Wie läuft die Betreuung ab?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Einmal pro Woche schickst du mir deinen Check-in mit Gewicht, Bildern und Trainingsdaten. Ich werte alles aus, analysiere deine Übungsvideos und passe Training und Ernährung an. Zwischendurch erreichst du mich direkt per WhatsApp.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            Ist das Coaching auch für Anfänger geeignet?
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Ja. Gerade am Anfang macht ein sauberer Plan den größten Unterschied. Ich betreue Einsteiger genauso wie Fortgeschrittene und Athleten, die auf die Bühne wollen.</p>
           </div>
         </div>
         <div class="faq-item">
@@ -784,10 +801,15 @@
     <div class="container">
       <div class="contact-grid">
         <div>
-          <p class="label reveal">Kontakt</p>
-          <h2 class="section-headline reveal reveal-d1">Bereit für den<br><span>nächsten Schritt?</span></h2>
-          <p class="about-text reveal reveal-d2">Schreib mir kurz, was dein Ziel ist — ich melde mich in der Regel innerhalb von 24 Stunden.</p>
+          <p class="label reveal">Bewerbung</p>
+          <h2 class="section-headline reveal reveal-d1">Bewirb dich für dein<br><span>Erstgespräch.</span></h2>
+          <p class="about-text reveal reveal-d2">Erzähl mir kurz, wo du stehst und wo du hinwillst. Ich melde mich in der Regel innerhalb von 24 Stunden und wir vereinbaren ein kostenloses, unverbindliches Erstgespräch.</p>
           <div class="contact-links reveal reveal-d2">
+            <!-- ENTWURF: WhatsApp-Nummer prüfen -->
+            <a class="contact-link whatsapp" href="https://wa.me/4915254690768?text=Hi%20Marvin%2C%20ich%20interessiere%20mich%20f%C3%BCr%20dein%20Coaching." target="_blank">
+              <span class="contact-link-icon">💬</span>
+              <div><div class="contact-link-label">Lieber direkt per WhatsApp?</div><div class="contact-link-sub">Schreib mir einfach eine Nachricht</div></div>
+            </a>
             <a class="contact-link" href="https://instagram.com/marvin_freitag" target="_blank">
               <span class="contact-link-icon">📸</span>
               <div><div class="contact-link-label">Instagram</div><div class="contact-link-sub">@marvin_freitag</div></div>
@@ -810,12 +832,13 @@
           <div class="contact-form" id="contact-form">
             <div class="form-group"><label for="field-name">Name</label><input id="field-name" name="from_name" type="text" placeholder="Max Mustermann" required /></div>
             <div class="form-group"><label for="field-email">E-Mail</label><input id="field-email" name="from_email" type="email" placeholder="max@email.de" required /></div>
+            <div class="form-group"><label for="field-ig">Instagram (optional)</label><input id="field-ig" name="instagram" type="text" placeholder="@deinname" /></div>
             <div class="form-group">
               <label for="field-interest">Interesse</label>
               <select id="field-interest" name="interest" required>
-                <option value="">— bitte auswählen —</option>
+                <option value="">Bitte auswählen</option>
+                <option selected>Online 1:1 Coaching</option>
                 <option>Personal Training (Kiel)</option>
-                <option>Online 1:1 Coaching</option>
                 <option>Wettkampfcoaching</option>
                 <option>Trainingsplanung</option>
                 <option>Ernährungsplanung</option>
@@ -824,10 +847,107 @@
                 <option>Sonstiges</option>
               </select>
             </div>
-            <div class="form-group"><label for="field-message">Nachricht</label><textarea id="field-message" name="message" placeholder="Erzähl mir kurz von dir: Ziel, aktueller Stand, Fragen..." required></textarea></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="field-goal">Dein Hauptziel</label>
+                <select id="field-goal" required>
+                  <option value="">Bitte auswählen</option>
+                  <option>Muskelaufbau</option>
+                  <option>Fett verlieren / Diät</option>
+                  <option>Wettkampfvorbereitung</option>
+                  <option>Allgemein fitter werden</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="field-exp">Trainingserfahrung</label>
+                <select id="field-exp">
+                  <option value="">Bitte auswählen</option>
+                  <option>Unter 1 Jahr</option>
+                  <option>1 bis 3 Jahre</option>
+                  <option>Über 3 Jahre</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="field-start">Wann möchtest du starten?</label>
+              <select id="field-start">
+                <option value="">Bitte auswählen</option>
+                <option>So schnell wie möglich</option>
+                <option>In 1 bis 3 Monaten</option>
+                <option>Ich informiere mich erst mal</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="field-message">Erzähl mir kurz von dir</label><textarea id="field-message" name="message" placeholder="Aktueller Stand (Größe, Gewicht), was bisher nicht geklappt hat, Fragen ..." required></textarea></div>
+            <p class="form-note">Unverbindlich und kostenlos. Deine Angaben nutze ich nur für deine Anfrage.</p>
             <div id="form-feedback" style="font-size:.85rem;padding:.6rem 1rem;border-radius:2px;display:none;"></div>
-            <button class="form-submit" id="form-btn" onclick="handleSubmit(event)">Nachricht senden →</button>
+            <button class="form-submit" id="form-btn" onclick="handleSubmit(event)">Bewerbung absenden →</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WISSEN / BLOG -->
+  <section id="wissen">
+    <div class="container">
+      <p class="label reveal">Noch nicht bereit?</p>
+      <h2 class="section-headline reveal reveal-d1">Starte kostenlos.<br><span>Fundiert verstehen.</span></h2>
+      <p class="section-intro reveal reveal-d2">Hol dir meinen Biomechanik-Guide, berechne deinen Kalorienbedarf mit dem <a href="kalorienrechner.html" style="color:var(--orange);">Kalorienrechner</a> oder schau dir meine Erklärungen zu Training und Biomechanik an.</p>
+      <div class="reveal reveal-d2" style="margin-bottom:2.5rem;">
+        <a href="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/Biomechanik_Guide_MF_Coaching_1.pdf" target="_blank" download class="btn-primary" style="display:inline-flex;align-items:center;gap:.7rem;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Biomechanik-Guide kostenlos herunterladen
+        </a>
+      </div>
+      <div class="posts-grid">
+        <div class="post-card reveal">
+          <div class="post-thumb" style="padding:0;overflow:hidden;">
+            <img src="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/wissen2.jpg" alt="Momentarm" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+          <div class="post-body">
+            <p class="post-cat">Biomechanik</p>
+            <h3 class="post-title">Momentarme & Hebelgesetze im Krafttraining</h3>
+            <p class="post-excerpt">Warum deine Körperproportionen bestimmen, welche Übungen für dich optimal sind — und wie du das zu deinem Vorteil nutzt.</p>
+            <a class="post-link" href="https://www.instagram.com/p/DXCEeDrDcnH/?img_index=1" target="_blank">Mehr auf Instagram →</a>
+          </div>
+        </div>
+        <div class="post-card reveal reveal-d1">
+          <div class="post-thumb" style="padding:0;overflow:hidden;">
+            <img src="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/wissen3.jpg" alt="Warum Oldschool dein Potenzial killt" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" />
+          </div>
+          <div class="post-body">
+            <p class="post-cat">Training</p>
+            <h3 class="post-title">Warum Oldschool dein Potenzial killt.</h3>
+            <p class="post-excerpt">Erklärt von einem 20-jährigen Naturalbodybuilder — was Oldschool-Training richtig macht und wo es dich limitiert.</p>
+            <a class="post-link" href="https://www.instagram.com/p/DPeSeObDLSe/?img_index=1" target="_blank">Mehr auf Instagram →</a>
+          </div>
+        </div>
+        <div class="post-card reveal reveal-d2">
+          <div class="post-thumb" style="padding:0;overflow:hidden;">
+            <img src="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/wissen1.jpg" alt="Trägheit & Momentum" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+          <div class="post-body">
+            <p class="post-cat">Physik im Training</p>
+            <h3 class="post-title">Trägheit & Momentum – strategisch nutzen oder vermeiden?</h3>
+            <p class="post-excerpt">Rotationsenergie, Massenträgheitsmoment und die Frage: Wann hilft Schwung, wann schadet er deinem Training?</p>
+            <a class="post-link" href="https://www.instagram.com/p/DXKLJszDfhQ/?img_index=1" target="_blank">Mehr auf Instagram →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIGAS NUTRITION PARTNER -->
+  <section id="partner" style="background:var(--bg2);padding:3rem 5vw;">
+    <div class="container">
+      <div class="partner-compact reveal">
+        <div>
+          <p class="label" style="margin-bottom:.4rem;">Werbung · Nutrition Partner GIGAS</p>
+          <p>Proteinpulver und EAA ehrlich nach Geschmack bewertet, mit Video-Reviews und Rezepten. Mit meinem Code sparst du bei GIGAS Nutrition. Zur Transparenz: Auf Produkte von GN Laboratories, GodsRage und Frankys Bakery erhalte ich eine kleine Provision.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <span class="code" title="Code kopieren" onclick="navigator.clipboard.writeText('FREITAG');this.textContent='KOPIERT ✓';setTimeout(()=>this.textContent='FREITAG',1800)">FREITAG</span>
+          <a class="btn-ghost" href="ranking.html">Zum Ranking →</a>
         </div>
       </div>
     </div>
@@ -837,11 +957,12 @@
   <div id="cta-banner">
     <h2>STARTE DEINE<br>TRANSFORMATION.</h2>
     <div class="cta-banner-links">
-      <a class="btn-dark" href="https://www.instagram.com/marvin_freitag/" target="_blank">📸 Instagram</a>
-      <a class="btn-dark" href="https://www.youtube.com/@marvin_freitag" target="_blank">▶️ YouTube</a>
-      <a class="btn-dark" href="https://www.tiktok.com/@marvinfreitag7" target="_blank">🎵 TikTok</a>
+      <a class="btn-dark" href="#kontakt">Kostenloses Erstgespräch →</a>
     </div>
   </div>
+
+  <!-- MOBILE CTA -->
+  <a class="btn-primary mobile-cta" id="mobile-cta" href="#kontakt">Kostenloses Erstgespräch</a>
 
   <!-- FOOTER -->
   <footer>
@@ -920,6 +1041,15 @@
     const burger = document.getElementById('burger');
     const mobileMenu = document.getElementById('mobile-menu');
     burger.addEventListener('click', () => { burger.classList.toggle('open'); mobileMenu.classList.toggle('open'); });
+    (function () {
+      const cta = document.getElementById('mobile-cta');
+      const hero = document.getElementById('hero');
+      const kontakt = document.getElementById('kontakt');
+      let heroVisible = true, kontaktVisible = false;
+      const update = () => cta.classList.toggle('show', !heroVisible && !kontaktVisible);
+      new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
+      new IntersectionObserver(([e]) => { kontaktVisible = e.isIntersecting; update(); }).observe(kontakt);
+    })();
     function closeMenu() { burger.classList.remove('open'); mobileMenu.classList.remove('open'); }
 
     // Formular-Vorauswahl über Link, z. B. index.html?interesse=wettkampfcoaching#kontakt
@@ -1040,10 +1170,18 @@
       const name     = document.getElementById('field-name').value.trim();
       const email    = document.getElementById('field-email').value.trim();
       const interest = document.getElementById('field-interest').value;
-      const message  = document.getElementById('field-message').value.trim();
+      const goal     = document.getElementById('field-goal').value;
+      const extra    = [
+        ['Ziel', goal],
+        ['Trainingserfahrung', document.getElementById('field-exp').value],
+        ['Start', document.getElementById('field-start').value],
+        ['Instagram', document.getElementById('field-ig').value.trim()],
+      ].filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n');
+      const text     = document.getElementById('field-message').value.trim();
+      const message  = extra ? extra + '\n\n' + text : text;
 
       // Validierung
-      if (!name || !email || !interest || !message) {
+      if (!name || !email || !interest || !goal || !text) {
         feedback.textContent = '⚠️ Bitte alle Felder ausfüllen.';
         feedback.style.display = 'block';
         feedback.style.background = 'rgba(232,101,10,.12)';
@@ -1070,7 +1208,7 @@
         await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
 
         // Erfolg
-        btn.textContent = '✓ Nachricht gesendet!';
+        btn.textContent = '✓ Bewerbung gesendet!';
         btn.style.background = '#2a7a3b';
         btn.style.opacity = '1';
         feedback.textContent = 'Ich melde mich so schnell wie möglich bei dir!';
@@ -1083,9 +1221,10 @@
         document.getElementById('field-email').value   = '';
         document.getElementById('field-interest').value = '';
         document.getElementById('field-message').value = '';
+        ['field-ig', 'field-goal', 'field-exp', 'field-start'].forEach(id => document.getElementById(id).value = '');
 
         setTimeout(() => {
-          btn.textContent = 'Nachricht senden →';
+          btn.textContent = 'Bewerbung absenden →';
           btn.style.background = '';
           btn.disabled = false;
           feedback.style.display = 'none';
@@ -1093,7 +1232,7 @@
 
       } catch (err) {
         // Fehler
-        btn.textContent = 'Nachricht senden →';
+        btn.textContent = 'Bewerbung absenden →';
         btn.disabled = false;
         btn.style.opacity = '1';
         feedback.textContent = '❌ Fehler beim Senden. Bitte schreib mir direkt: m05.freitag@gmail.com';
