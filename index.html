@@ -163,6 +163,9 @@
     .client-quote-bubble .time { position: absolute; right: .8rem; bottom: .35rem; font-size: .68rem; color: #8696a0; }
     .client-quote-bubble .react { position: absolute; left: .6rem; bottom: -1.1rem; font-size: .8rem; background: #1f2c34; border: 2px solid var(--bg); border-radius: 999px; padding: .1rem .35rem; }
     .client-quote figcaption { margin-top: .7rem; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); text-align: right; }
+    .client-quote-bubble.ig { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: .9rem 2.4rem .9rem 1rem; margin-bottom: 0; }
+    .client-quote-bubble.ig b { font-weight: 700; margin-right: .3rem; }
+    .client-quote-bubble.ig .heart { position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); font-size: .8rem; }
     @media (max-width: 600px) { .client-quote-img { display: none; } .client-quote-bubble { display: block; } }
     .weight-chart { margin-top: 3rem; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.4rem 1.4rem 1rem; position: relative; }
     .weight-chart-title { font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); }
@@ -477,6 +480,11 @@
             </div>
           </div>
         </div>
+        <figure class="client-quote reveal">
+          <img class="client-quote-img" src="simon-feedback.png" alt="Instagram-Kommentar von Simon: Bin zwar erst seit ein paar Wochen im Coaching, aber wir haben sehr viel optimiert. Ich dachte ich bin schon optimal dabei, was nicht der Fall war." loading="lazy" />
+          <blockquote class="client-quote-bubble ig"><b>spethsimon</b> Bin zwar erst seit ein paar Wochen im Coaching aber wir haben sehr viel optimiert. Ich dachte ich bin schon optimal dabei, was nicht der Fall war. 🙏<span class="heart">❤️</span></blockquote>
+          <figcaption>Simon auf Instagram</figcaption>
+        </figure>
         <figure class="weight-chart reveal" id="weight-chart">
           <figcaption>
             <div class="weight-chart-title">Simons Gewichtsverlauf</div>
