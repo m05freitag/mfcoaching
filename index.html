@@ -268,7 +268,12 @@
 
     /* COACHING-FOKUS */
     .hero-trust { margin-top: 1.2rem; font-size: .78rem; color: var(--grey); opacity: 0; animation: fadeUp .7s .65s forwards; }
-    .offers-grid.focus { grid-template-columns: 1.45fr 1fr 1fr; align-items: stretch; }
+    .offers-grid.focus { grid-template-columns: 1fr 1.15fr; align-items: stretch; }
+    .pt-body { display: grid; grid-template-columns: 1fr 210px; gap: 1.4rem; align-items: start; flex-grow: 1; margin-bottom: 1.8rem; }
+    .pt-body .offer-features { margin-bottom: 0; }
+    .pt-video { margin: 0; }
+    .pt-video video { display: block; width: 100%; aspect-ratio: 9/16; object-fit: cover; background: #000; border: 1px solid var(--border); border-radius: 6px; }
+    .pt-video figcaption { margin-top: .5rem; font-size: .68rem; letter-spacing: .06em; color: var(--grey); text-align: center; }
     .offer-card.featured { background: linear-gradient(160deg, rgba(232,101,10,.12), var(--bg3) 55%); }
     .offer-card.featured::before { content: 'HAUPTANGEBOT'; }
     .offer-card.featured .offer-title { font-size: 2rem; }
@@ -301,7 +306,7 @@
       .mobile-cta.show { transform: none; }
       footer { padding-bottom: 6rem; }
     }
-    @media (max-width: 600px) { .steps-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .steps-grid { grid-template-columns: 1fr; } .pt-body { grid-template-columns: 1fr; } .pt-video { max-width: 260px; margin: 0 auto; } }
 
     /* ANIMATIONS */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
@@ -599,31 +604,26 @@
           <p class="offer-price">Preis und Laufzeit besprechen wir im <b>kostenlosen Erstgespräch</b>.</p>
           <a class="offer-cta" href="#kontakt">Kostenloses Erstgespräch</a>
         </div>
-        <div class="offer-card reveal reveal-d1">
+        <div class="offer-card offer-pt reveal reveal-d1">
           <div class="offer-num">02</div>
           <h3 class="offer-title">Personal Training</h3>
           <p class="offer-desc">1:1 Training mit mir im Raum Kiel und Hamburg. In wenigen Stunden hebst du dein Training auf ein neues Niveau. Ideal für alle, die direkte Anleitung und sofortiges Feedback wollen.</p>
-          <ul class="offer-features">
-            <li>Vor Ort im Umkreis Kiel & Hamburg</li>
-            <li>Sofortige Technikkorrektur</li>
-            <li>Biomechanische Analyse live</li>
-            <li>Flexibel buchbar</li>
-          </ul>
-          <a class="offer-cta" href="#kontakt">Anfragen</a>
-        </div>
-        <div class="offer-card reveal reveal-d2">
-          <div class="offer-num">03</div>
-          <h3 class="offer-title">Trainingsplanung</h3>
-          <p class="offer-desc">Ein biomechanisch optimierter Trainingsplan, abgestimmt auf deine Anatomie, dein Ziel und deinen Alltag. Ohne laufende Betreuung.</p>
-          <ul class="offer-features">
-            <li>Individuelle Übungsauswahl</li>
-            <li>Hebelanalyse & Technikhinweise</li>
-            <li>Periodisierungsstruktur</li>
-          </ul>
+          <div class="pt-body">
+            <ul class="offer-features">
+              <li>Vor Ort im Umkreis Kiel & Hamburg</li>
+              <li>Sofortige Technikkorrektur</li>
+              <li>Biomechanische Analyse live</li>
+              <li>Flexibel buchbar</li>
+            </ul>
+            <figure class="pt-video">
+              <video src="videos/pt-feedback-nik.mp4" poster="videos/pt-feedback-nik.jpg" controls playsinline preload="none" aria-label="Video-Feedback nach einem Personal Training"></video>
+              <figcaption>Feedback nach dem Personal Training · Mai 2026</figcaption>
+            </figure>
+          </div>
           <a class="offer-cta" href="#kontakt">Anfragen</a>
         </div>
       </div>
-      <p class="offers-note reveal">Außerdem auf Anfrage: Ernährungsplanung, Supplementplanung und biomechanische Technikanalysen.</p>
+      <p class="offers-note reveal">Außerdem auf Anfrage: Trainingsplanung ohne laufende Betreuung, Ernährungsplanung, Supplementplanung und biomechanische Technikanalysen.</p>
     </div>
   </section>
 
