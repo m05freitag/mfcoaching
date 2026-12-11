@@ -301,11 +301,23 @@
     .partner-compact { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1.5rem 1.8rem; }
     .partner-compact p { font-size: .85rem; color: var(--grey); max-width: 620px; }
     .partner-compact .code { font-family: var(--bebas); font-size: 1.6rem; letter-spacing: .12em; color: var(--white); border: 1.5px dashed var(--orange); border-radius: 3px; padding: .2rem 1rem; cursor: pointer; background: rgba(232,101,10,.08); }
+    .guide-box { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; background: linear-gradient(135deg, rgba(232,101,10,.13), var(--bg3) 60%); border: 1px solid var(--orange); border-radius: 4px; padding: 2.2rem 2.4rem; margin-bottom: 3rem; }
+    .guide-text h3 { font-family: var(--bebas); font-size: 2.2rem; line-height: 1; letter-spacing: .02em; margin-bottom: .7rem; }
+    .guide-text p:last-child { font-size: .9rem; color: var(--grey); line-height: 1.65; }
+    .guide-form { display: flex; flex-direction: column; gap: .7rem; }
+    .guide-form input { background: var(--bg); border: 1px solid var(--border); border-radius: 2px; color: var(--white); font-family: var(--dm); font-size: .9rem; padding: .8rem 1rem; outline: none; transition: border-color .2s; }
+    .guide-form input:focus { border-color: var(--orange); }
+    .guide-form .btn-primary { font-family: var(--dm); }
+    .guide-note { font-size: .72rem; color: var(--grey); line-height: 1.5; }
+    .guide-note a { color: var(--orange); }
+    .guide-feedback { font-size: .82rem; display: none; padding: .55rem .8rem; border-radius: 2px; }
     .mobile-cta { display: none; }
     @media (max-width: 900px) {
       .offers-grid.focus { grid-template-columns: 1fr; }
       .steps-grid { grid-template-columns: 1fr 1fr; }
       .form-row { grid-template-columns: 1fr; }
+      .guide-box { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.6rem 1.4rem; }
+      .guide-form .btn-primary { letter-spacing: .08em; padding-left: 1rem; padding-right: 1rem; }
       .mobile-cta { display: block; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 98; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.6); transform: translateY(160%); transition: transform .3s; }
       .mobile-cta.show { transform: none; }
       footer { padding-bottom: 6rem; }
@@ -926,11 +938,20 @@
       <p class="label reveal">Noch nicht bereit?</p>
       <h2 class="section-headline reveal reveal-d1">Starte kostenlos.<br><span>Fundiert verstehen.</span></h2>
       <p class="section-intro reveal reveal-d2">Hol dir meinen Biomechanik-Guide, berechne deinen Kalorienbedarf mit dem <a href="kalorienrechner.html" style="color:var(--orange);">Kalorienrechner</a> oder schau dir meine Erklärungen zu Training und Biomechanik an.</p>
-      <div class="reveal reveal-d2" style="margin-bottom:2.5rem;">
-        <a href="https://raw.githubusercontent.com/m05freitag/mfcoaching/main/Biomechanik_Guide_MF_Coaching_1.pdf" target="_blank" download class="btn-primary" style="display:inline-flex;align-items:center;gap:.7rem;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Biomechanik-Guide kostenlos herunterladen
-        </a>
+      <!-- NEWSLETTER: Guide-Anmeldung über MailerLite (Double-Opt-In) -->
+      <div class="guide-box reveal reveal-d2" id="guide">
+        <div class="guide-text">
+          <p class="label" style="margin-bottom:.5rem;">Kostenloser Biomechanik-Guide</p>
+          <h3>Verstehen statt blind vertrauen.</h3>
+          <p>Die 8 Biomechanik-Themen, die du für effizientes Muskelwachstum verstehen musst. Dazu erkläre ich dir in den nächsten zwei Wochen per Mail einzelne Themen an echten Übungen.</p>
+        </div>
+        <form class="guide-form" id="guide-form" onsubmit="guideSubmit(event)">
+          <input type="text" id="guide-name" name="fields[name]" placeholder="Vorname (optional)" autocomplete="given-name" />
+          <input type="email" id="guide-email" name="fields[email]" placeholder="Deine E-Mail-Adresse" autocomplete="email" required />
+          <button type="submit" class="btn-primary">Guide per Mail schicken →</button>
+          <p class="guide-note">Du bekommst den Guide und meinen Newsletter mit Trainings-Tipps. Abmeldung jederzeit mit einem Klick. Mehr in der <a href="datenschutz.html#newsletter">Datenschutzerklärung</a>.</p>
+          <p class="guide-feedback" id="guide-feedback"></p>
+        </form>
       </div>
       <div class="posts-grid">
         <div class="post-card reveal">
@@ -1083,6 +1104,47 @@
       new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
       new IntersectionObserver(([e]) => { kontaktVisible = e.isIntersecting; update(); }).observe(kontakt);
     })();
+    // ─── Guide-Anmeldung (MailerLite, Formular "Guide Website", Gruppe "Biomechanik-Guide", Double-Opt-In) ───
+    const ML_GUIDE_URL = 'https://assets.mailerlite.com/jsonp/2860914/forms/206547265899202535/subscribe';
+    function guideFeedback(text, ok) {
+      const fb = document.getElementById('guide-feedback');
+      fb.textContent = text;
+      fb.style.display = 'block';
+      fb.style.background = ok ? 'rgba(34,197,94,.12)' : 'rgba(239,68,68,.12)';
+      fb.style.color = ok ? '#22c55e' : '#ef4444';
+    }
+    async function guideSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('guide-form');
+      const btn = form.querySelector('button');
+      const email = document.getElementById('guide-email').value.trim();
+      const name = document.getElementById('guide-name').value.trim();
+      if (!email) { guideFeedback('Bitte gib deine E-Mail-Adresse ein.', false); return; }
+      const data = new FormData();
+      data.append('fields[email]', email);
+      if (name) data.append('fields[name]', name);
+      data.append('ml-submit', '1');
+      data.append('anticsrf', 'true');
+      btn.disabled = true; btn.textContent = 'Wird gesendet …';
+      try {
+        const res = await fetch(ML_GUIDE_URL, { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.querySelectorAll('input').forEach(i => i.style.display = 'none');
+          btn.style.display = 'none';
+          guideFeedback('Fast geschafft! Schau in dein Postfach und bestätige deine Anmeldung. Die kurze Bestätigungsmail kommt auf Englisch, klick dort einfach auf den Button. Danach bekommst du sofort den Guide. (Keine Mail da? Schau auch im Spam-Ordner nach.)', true);
+          if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'guide-anmeldung', title: 'Guide-Anmeldung', event: true });
+        } else if (json.errors && json.errors.fields && json.errors.fields.email) {
+          guideFeedback('Bitte prüfe deine E-Mail-Adresse.', false);
+        } else {
+          guideFeedback('Das hat leider nicht geklappt. Versuch es bitte noch einmal oder schreib mir direkt.', false);
+        }
+      } catch (err) {
+        guideFeedback('Das hat leider nicht geklappt. Prüfe deine Internetverbindung und versuch es noch einmal.', false);
+      } finally {
+        btn.disabled = false; btn.textContent = 'Guide per Mail schicken →';
+      }
+    }
     function closeMenu() { burger.classList.remove('open'); mobileMenu.classList.remove('open'); }
 
     // Formular-Vorauswahl über Link, z. B. index.html?interesse=wettkampfcoaching#kontakt
