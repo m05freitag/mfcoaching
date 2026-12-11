@@ -45,6 +45,8 @@
     .criterion { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1rem 1.1rem; }
     .criterion-title { font-family: var(--bebas); font-size: 1.15rem; letter-spacing: .05em; }
     .criterion-desc { font-size: .78rem; color: var(--grey); line-height: 1.5; }
+    .criterion-alt { display: inline-block; margin-top: .45rem; font-size: .8rem; font-weight: 500; line-height: 1.45; color: var(--orange); transition: color .2s; }
+    .criterion-alt:hover { color: var(--white); text-decoration: underline; }
 
     /* TABS */
     main { padding: 1rem 5vw 5rem; }
@@ -214,7 +216,10 @@
 
       <p class="criteria-head">Bewertet wird nur eins: <span>der Geschmack.</span> Die Qualität ist bei jedem Produkt auf Höchstniveau vorausgesetzt.</p>
       <div class="criteria">
-        <div class="criterion"><div class="criterion-title">🍚 Im Reispudding</div></div>
+        <div class="criterion">
+          <div class="criterion-title">🍚 Im Reispudding</div>
+          <a class="criterion-alt" href="https://www.instagram.com/reel/DUGEaSPDavV/" target="_blank" rel="noopener">▶ Günstige Reispudding-Alternative: Maisgrieß</a>
+        </div>
         <div class="criterion"><div class="criterion-title">🥤 Als Shake</div></div>
         <div class="criterion"><div class="criterion-title">🥣 Im Porridge</div></div>
       </div>
