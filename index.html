@@ -371,7 +371,7 @@
 
   <!-- NAV -->
   <nav>
-    <div class="nav-logo">MF<span>.</span>Coaching</div>
+    <a href="index.html" class="nav-logo" id="nav-logo" aria-label="Zur Startseite nach oben">MF<span>.</span>Coaching</a>
     <ul class="nav-links">
       <li><a href="#resultat">Ergebnisse</a></li>
       <li><a href="#angebote">Coaching</a></li>
@@ -1146,6 +1146,14 @@
       }
     }
     function closeMenu() { burger.classList.remove('open'); mobileMenu.classList.remove('open'); }
+
+    // Klick aufs Logo: sanft ganz nach oben scrollen (ohne Neuladen) und #abschnitt aus der Adresse entfernen
+    document.getElementById('nav-logo').addEventListener('click', e => {
+      e.preventDefault();
+      closeMenu();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.replaceState(null, '', location.pathname + location.search);
+    });
 
     // Formular-Vorauswahl über Link, z. B. index.html?interesse=wettkampfcoaching#kontakt
     const vorauswahl = new URLSearchParams(location.search).get('interesse');
