@@ -100,6 +100,17 @@
     .btn-shop:hover { background: var(--orange-dim); border-color: var(--orange-dim); transform: translateY(-1px); }
     .btn-video { border: 1px solid rgba(240,237,232,.2); color: var(--white); }
     .btn-video:hover { border-color: var(--orange); color: var(--orange); }
+    /* Plätze ab 6: klein und dezent unter den Top 5 */
+    .more-ranks { margin-top: 1.4rem; }
+    .more-ranks-title { font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--grey); margin-bottom: .5rem; }
+    .mini { display: grid; grid-template-columns: 34px 40px 1fr auto; gap: .8rem; align-items: center; padding: .55rem .2rem; border-top: 1px solid rgba(240,237,232,.07); }
+    .mini:last-child { border-bottom: 1px solid rgba(240,237,232,.07); }
+    .mini-rank { font-family: var(--bebas); font-size: 1.3rem; line-height: 1; color: rgba(232,101,10,.35); text-align: center; }
+    .mini img { width: 40px; height: 40px; object-fit: contain; opacity: .8; }
+    .mini-name { font-size: .85rem; font-weight: 500; color: var(--white); }
+    .mini-text { font-size: .78rem; color: var(--grey); line-height: 1.45; }
+    .mini-shop { font-size: .72rem; font-weight: 700; color: var(--grey); white-space: nowrap; transition: color .2s; }
+    .mini-shop:hover { color: var(--orange); }
     .empty { background: var(--bg3); border: 1px dashed var(--border); border-radius: 4px; padding: 2.5rem; text-align: center; color: var(--grey); font-size: .9rem; }
 
     /* ALLE GETESTETEN SORTEN */
@@ -418,6 +429,7 @@
 
     // Ranglisten: Reihenfolge = Platzierung. Mehrere Sorten in einem Eintrag = geteilter Platz.
     // "hinweis" (optional) erscheint als orange Box.
+    const TOP = 5; // so viele Plätze als große Karten, der Rest erscheint klein darunter
     const RANKINGS = {
       proteinpulver: {
         reispudding: [
@@ -449,6 +461,9 @@
           { sorten: ['eaa-mango'],           text: 'Sehr ähnlich wie ein Mangosaft.' },
           { sorten: ['eaa-orange-apple'],    text: 'Schmeckt sehr ähnlich wie ein Apfelsaft.' },
           { sorten: ['eaa-cherry'],          text: 'Schmeckt wie diese roten Kinder-Em-eukal-Hustenbonbons.' },
+          { sorten: ['eaa-peach'],           text: 'Das leckerste Pfirsich-EAA, das es gibt (fast 1:1 wie der Eistee).' },
+          { sorten: ['eaa-lemon'],           text: 'Das leckerste Zitronen-EAA, das es gibt (fast 1:1 wie der Eistee).' },
+          { sorten: ['eaa-waldmeister'],     text: 'Überhaupt nicht mein Geschmack (Waldmeister-Fans aus der Community sind aber sehr begeistert).' },
         ],
       },
       tastypowder: {
@@ -529,7 +544,7 @@
       const el = document.getElementById('list');
       el.innerHTML = !liste.length
         ? '<div class="empty">Hier kommen bald meine Testergebnisse – schau auf Instagram vorbei für die neuesten Reviews.</div>'
-        : liste.map((e, i) => {
+        : liste.slice(0, TOP).map((e, i) => {
           const marken = [...new Set(e.items.map(s => s.marke).filter(Boolean))].join(' / ');
           const typen = [...new Set(e.items.flatMap(s => [s.typ || kat.standardTyp, edition(s)]).filter(Boolean))];
           let side = '';
@@ -561,6 +576,20 @@
           </div>
           ${side ? `<div class="side">${side}</div>` : ''}
         </article>`; }).join('');
+      // Plätze ab 6: kleine Liste unter den Top 5
+      const rest = liste.slice(TOP);
+      if (rest.length) el.innerHTML += `
+        <div class="more-ranks">
+          <p class="more-ranks-title">Weitere Plätze</p>
+          ${rest.map((e, j) => {
+            const s = e.items[0];
+            return `<div class="mini">
+            <div class="mini-rank">#${TOP + j + 1}</div>
+            ${s.bild ? `<img src="${esc(s.bild)}" alt="" loading="lazy" width="300" height="300" />` : '<span></span>'}
+            <div><div class="mini-name">${e.items.map(x => esc(x.name)).join(' / ')}</div><div class="mini-text">${esc(e.text)}</div></div>
+            ${s.shop ? `<a class="mini-shop" href="${esc(ref(s.shop))}" target="_blank" rel="noopener sponsored">Kaufen →</a>` : '<span></span>'}
+          </div>`; }).join('')}
+        </div>`;
 
       // Alle getesteten Sorten (ohne Clear Whey)
       const anzeigeName = s => (s.produkt ? s.produkt + ' ' : '') + s.name;
